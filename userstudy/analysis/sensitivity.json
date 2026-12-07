@@ -1,0 +1,81 @@
+{
+  "n_participants": 19,
+  "n_trials": 76,
+  "k": 35,
+  "per_participant": {
+    "mean": 0.4605,
+    "sd": 0.3147,
+    "median": 0.5,
+    "n_above_half": 5,
+    "n_at_half": 5,
+    "n_below_half": 9,
+    "wilcoxon_V": 46.0,
+    "wilcoxon_p_one_sided": 0.6638,
+    "t": -0.5467,
+    "t_df": 18,
+    "t_p_one_sided": 0.7044
+  },
+  "cluster_bootstrap_ci": [
+    0.3289,
+    0.6053
+  ],
+  "gee_intercept": {
+    "p_hat": 0.4605,
+    "ci": [
+      0.329,
+      0.5978
+    ],
+    "z": -0.5594,
+    "p_one_sided": 0.712,
+    "working_corr": 0.1695
+  },
+  "error_type_counts": {
+    "false_alarm": {
+      "A": 16,
+      "B": 3,
+      "C": 16,
+      "D": 3
+    },
+    "miss": {
+      "A": 3,
+      "B": 16,
+      "C": 3,
+      "D": 16
+    }
+  },
+  "rejection_by_error_type": {
+    "false_alarm": [
+      19,
+      38
+    ],
+    "miss": [
+      16,
+      38
+    ]
+  },
+  "gee_condition_plus_errortype": {
+    "condition_wald_chi2": 6.2268,
+    "df": 3,
+    "condition_p": 0.1011,
+    "miss_vs_false_alarm_OR": 0.435,
+    "miss_OR_ci": [
+      0.2003,
+      0.9446
+    ],
+    "miss_p": 0.0354,
+    "condition_ORs_vs_A": {
+      "B": 0.7452,
+      "C": 0.321,
+      "D": 1.7572
+    }
+  },
+  "gee_factsheet": {
+    "OR": 6.0977,
+    "ci": [
+      2.4005,
+      15.4893
+    ],
+    "p": 0.0001,
+    "n_participants_opened_on_wrong_trial": 11
+  }
+}

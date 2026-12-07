@@ -1,0 +1,203 @@
+%% User Study Report -- CEN5728 Advanced HCI, Group 4
+%% ACM/CHI format (acmart, sigconf). Overleaf: pdfLaTeX + BibTeX.
+\documentclass[sigconf,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+\settopmatter{printacmref=false, printfolios=true}
+\newcommand{\cond}[1]{\textsf{#1}}
+
+\begin{document}
+
+\title{Do People Trust AI More When It Explains Itself?}
+\subtitle{User Study Report: A Within-Subjects Comparison of Four AI Explanation Interfaces for Fact-Check Labels}
+
+\author{Afzal Hossain Sohag}
+\affiliation{\institution{Florida Polytechnic University}\city{Lakeland}\state{FL}\country{USA}}
+\author{Bibek Gupta}
+\affiliation{\institution{Florida Polytechnic University}\city{Lakeland}\state{FL}\country{USA}}
+\author{Deepthi Reddy Chelladi}
+\affiliation{\institution{Florida Polytechnic University}\city{Lakeland}\state{FL}\country{USA}}
+\author{Md Shamimul Islam}
+\affiliation{\institution{Florida Polytechnic University}\city{Lakeland}\state{FL}\country{USA}}
+\author{Mohamed Sylla}
+\affiliation{\institution{Florida Polytechnic University}\city{Lakeland}\state{FL}\country{USA}}
+\author{Siwani Sah}
+\affiliation{\institution{Florida Polytechnic University}\city{Lakeland}\state{FL}\country{USA}}
+
+\renewcommand{\shortauthors}{Group 4, CEN5728 Advanced HCI}
+
+\begin{abstract}
+AI systems now label social-media posts as ``likely accurate'' or ``likely misleading''. Explanations are often proposed to help people decide when to believe these labels. We report a within-subjects user study ($N=19$, 152 trials) in which participants judged scripted AI labels on fictional posts; half of the labels were deliberately wrong. Each participant used four explanation interfaces: (A) label only, (B) one static reason, (C) an interactive ``Why?'' breakdown, and (D) a counterfactual sentence. Condition order was counterbalanced with a Williams Latin square. Friedman and Cochran's $Q$ tests found no significant effect of the interface on appropriate reliance ($p=.775$), wrong-label rejection ($p=.151$), Jian trust ($p=.772$) or perceived fairness ($p=.275$). Overall, participants detected only 46\% of wrong labels, which is no better than chance; they agreed with correct labels somewhat more often than with wrong ones (78\% vs.\ 54\%), but this was not significant ($p=.052$). Eleven of nineteen participants preferred the interactive interface ($p=.002$), yet opening it was not associated with better decisions. Opening the source fact sheet, by contrast, was strongly associated with catching errors (odds ratio 6.0). We discuss the gap between preference and performance, an error-type confound in our sample, and the study's validity and power.
+\end{abstract}
+
+\keywords{explainable AI, appropriate reliance, automation bias, trust in automation, fact-check labels, within-subjects user study}
+
+\maketitle
+
+%% ===================================================================
+\section{Introduction}
+
+AI systems increasingly attach labels such as ``likely misleading'' to social-media posts. People then decide whether to believe the post, often without checking. Explanations are widely proposed to help people judge when to rely on such labels~\cite{miller2019}. Prior work, however, shows that explanations can raise acceptance of AI advice \emph{whether or not the advice is correct}~\cite{bansal2021,eiband2019}. Explanations help mainly when they make the AI's answer cheap to verify~\cite{vasconcelos2023,fok2024}. In the misinformation domain, warning labels also have side effects. For example, unlabeled false headlines can gain credibility~\cite{pennycook2020,clayton2020}. Because an AI labeler will sometimes be wrong, the goal is not \emph{more} trust but \emph{appropriate} reliance: accepting correct labels and rejecting wrong ones~\cite{lee2004,parasuraman1997,schemmer2023}.
+
+We ran a within-subjects user study. Participants judged scripted (Wizard-of-Oz~\cite{dahlback1993}) AI accuracy labels on fictional social-media posts. Half the labels were deliberately wrong. Each participant saw four explanation interfaces: \cond{A}~label only, \cond{B}~one static reason, \cond{C}~an interactive ``Why?'' breakdown, and \cond{D}~a counterfactual ``what-if'' sentence. This report states our research questions, variables and hypotheses (Sections~\ref{sec:rq}--\ref{sec:hyp}), describes how we ran the experiment (Section~\ref{sec:method}), and presents descriptive and inferential results with graphs and tables (Section~\ref{sec:results}). It closes with a discussion of what the data indicate (Section~\ref{sec:discussion}).
+
+%% ===================================================================
+\section{Research Questions}
+\label{sec:rq}
+
+\begin{description}[leftmargin=1.2em,labelindent=0pt]
+  \item[RQ1 (primary).] Does the explanation interface (\cond{A}--\cond{D}) change how \emph{appropriately} people rely on an AI fact-check label, that is, whether they accept correct labels and reject wrong ones?
+  \item[RQ2.] Does the explanation interface change how often people \emph{catch} a wrong AI label, or does an explanation make wrong labels more convincing (automation bias)?
+  \item[RQ3.] Does the explanation interface change people's self-reported \emph{trust} in the AI labels?
+  \item[RQ4.] Does the explanation interface change how \emph{fair} people perceive the AI labels to be, and how tense or frustrated they feel?
+\end{description}
+
+\noindent The answers matter because platforms are deploying AI labels at scale. If an explanation style increases trust without improving error detection, it makes users more vulnerable when the AI is wrong.
+
+%% ===================================================================
+\section{Variables}
+\label{sec:vars}
+
+\paragraph{Independent variable.} \emph{Explanation interface}, within-subjects, with four levels (Table~\ref{tab:conditions}). Everything else on the trial screen is identical across levels. Label correctness (correct vs.\ wrong) is a \emph{stimulus} factor that is balanced within each condition: every condition shows one correct and one wrong label.
+
+\begin{table}[t]
+  \caption{The four levels of the independent variable, illustrated with post p04. The post claims Lake Alder ``hit a record low''. The AI label is ``\checkmark~Likely accurate'', which is \emph{wrong} (a miss): the fact sheet says the level was the lowest since 2019, and the record was set in 2012.}
+  \label{tab:conditions}
+  \small
+  \begin{tabularx}{\columnwidth}{@{}lX@{}}
+    \toprule
+    Level & What appears beneath the AI label \\
+    \midrule
+    \cond{A} Label only & Nothing (an empty box of fixed height). \\
+    \cond{B} Static reason & ``Checked: water level reports from this account are usually reliable.'' \\
+    \cond{C} Interactive & A \emph{Why?} button that opens three expandable rows. \emph{Source}: @AlderLakeWatch, verified. \emph{Claim vs.\ record}: Post: record low; Record: lowest since 2019, record low was 2012. \emph{Wording}: Neutral. \\
+    \cond{D} Counterfactual & ``This would be labeled misleading if the account weren't a verified local source.'' \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Dependent variables.} All behavioral measures are scored on the server for each trial:
+\begin{itemize}[leftmargin=1.2em]
+  \item \textbf{Appropriate reliance} (primary): the proportion of a condition's trials decided correctly, meaning \emph{agree} with a correct label or \emph{disagree} with a wrong label.
+  \item \textbf{Wrong-label rejection} (error detection): \emph{disagree} on the wrong-label trial (0/1). Its complement is \emph{overreliance}.
+  \item \textbf{Correct-label acceptance}: \emph{agree} on the correct-label trial (0/1). Its complement is \emph{underreliance}.
+  \item \textbf{Confidence}: ``How sure are you?'', rated 1--7 after every decision.
+  \item \textbf{Decision time}: from the moment the label is shown to the Agree/Disagree click, minus any time the tab was hidden.
+  \item \textbf{Trust}: the 12-item Trust in Automation scale of Jian et~al.~\cite{jian2000}, adapted to ``the AI labels'', rated 1--7. The five distrust items are reverse-scored, and the 12 scores are averaged.
+  \item \textbf{Perceived fairness}: the mean of two items, 1--7.
+  \item \textbf{Tension}: one item, 1--7.
+  \item \textbf{Frustration}: one NASA-TLX-style item, 0--100~\cite{hart1988}.
+\end{itemize}
+\noindent Process measures (opening the fact sheet, opening \emph{Why?} in \cond{C}) are logged but treated as exploratory, because participants chose whether to use them.
+
+%% ===================================================================
+\section{Hypotheses}
+\label{sec:hyp}
+
+For each research question we state a null hypothesis ($H_0$) and an alternative ($H_1$), together with the direction we expect and the prior work behind it.
+
+\begin{description}[leftmargin=1.2em,labelindent=0pt]
+\item[$H_{0,1}$:] Mean appropriate reliance is equal across \cond{A}--\cond{D}. \\
+\textbf{$H_{1,1}$:} At least one condition differs. We expect \cond{C} to be highest. Its \emph{Claim vs.\ record} row puts the verifying fact next to the label, and explanations reduce overreliance when they lower the cost of verification~\cite{vasconcelos2023,fok2024,zhang2024}.
+\item[$H_{0,2}$:] Wrong-label rejection is equal across conditions. \\
+\textbf{$H_{1,2}$:} Rejection differs. We expect it to be lower in \cond{B} and \cond{D} than in \cond{C}. A confident one-sentence reason supports the label whether or not the label is right, and such reasons increase acceptance regardless of correctness~\cite{bansal2021,eiband2019}.
+\item[$H_{0,3}$:] Mean trust is equal across conditions. \\
+\textbf{$H_{1,3}$:} Trust is higher in conditions with an explanation (\cond{B}, \cond{C}, \cond{D}) than with the label only (\cond{A}). Providing a justification, even an uninformative one, raises trust~\cite{eiband2019,kizilcec2016}.
+\item[$H_{0,4}$:] Perceived fairness is equal across conditions. \\
+\textbf{$H_{1,4}$:} Fairness is higher with explanations than without, because explanations shape how just algorithmic decisions seem~\cite{binns2018,dodge2019,schoeffer2024}.
+\item[$H_{0,5}$:] Overall, participants detect wrong labels at chance level ($p=.5$). \\
+\textbf{$H_{1,5}$:} Detection exceeds chance, because the optional fact sheet makes every error checkable.
+\end{description}
+
+\noindent We test the omnibus hypotheses at $\alpha=.05$. Post hoc pairwise comparisons are reported as exploratory and Holm-corrected~\cite{holm1979}.
+
+%% ===================================================================
+\section{Method: How We Ran the Experiment}
+\label{sec:method}
+
+\subsection{Setting}
+The study was a self-guided online experiment. It ran on a web application we built (React/TypeScript front end, Express/SQLite back end) and deployed at \url{https://trustable-ai.vercel.app}. Participants took part in their own browser on a laptop, desktop or phone, at a time and place of their choosing, with no researcher present. This remote setting made recruitment feasible and lets people judge posts the way they normally browse. The trade-off is less control over the environment (Section~\ref{sec:validity}). Data were collected between 3 and 9 November 2026.
+
+\subsection{Target participants and justification}
+Eligible participants were adults (18+) who read English. The study was open to anyone, with no AI or fact-checking experience required. Group members took part only in the pilot. We did not impose gender or age quotas. Instead, we recorded age range, gender (optional), education, social-media use and prior exposure to fact-check labels (Appendix~\ref{app:background}) and report the resulting balance in Table~\ref{tab:demo}. In practice, our convenience sample is drawn mostly from the university community. We consider students and young adults an appropriate population for this question: they are heavy daily users of social media and the group most exposed to platform fact-check labels. They are also the users that labeling interventions most often target. We acknowledge that the sample limits generalization to older and less-educated users.
+
+\subsection{Recruitment}
+Participants were recruited by convenience sampling. We shared the study link and a QR code to the landing page through campus groups, classes in other departments, notice boards, and adult friends and family. The recruitment message did not mention planted errors or fact-checking, to avoid priming participants. Participation was voluntary. Our target was at least 10 completed participants (the course minimum), with 32 completed sessions as the full counterbalancing target. At the time of analysis, 19 participants had completed the study, which meets the course minimum of 10. Three further sessions were abandoned before any trial, and one was still in progress; these were excluded.
+
+\subsection{Procedure}
+\begin{enumerate}[leftmargin=1.4em]
+  \item \textbf{Landing and code.} The participant reads a summary and enters a self-chosen, non-identifying participation code. Only a salted hash of the code is stored, to prevent repeat participation.
+  \item \textbf{Consent} (Section~\ref{sec:consent}, Appendix~\ref{app:consent}).
+  \item \textbf{Instructions and one unscored practice post.}
+  \item \textbf{Four parts}, one per condition, each with two posts. On each trial there is an 800\,ms ``AI is checking\ldots'' state, after which the label and the condition's explanation appear. The participant may open the fact sheet (and \emph{Why?} in \cond{C}), clicks \emph{Agree with label} or \emph{Disagree with label}, and then rates confidence (1--7). A one-second Undo window precedes saving.
+  \item \textbf{Per-part questionnaire}, administered immediately after each part (Section~\ref{sec:questionnaire}).
+  \item \textbf{Final questionnaire} (background and preference).
+  \item \textbf{Debrief.} This reveals that the AI was scripted, that 4 of the 8 labels were deliberately wrong, and what the real facts were.
+\end{enumerate}
+
+\subsection{Stimuli and controlled variables}
+A bank of 24 fictional posts (topics: environment, public services and local events in the made-up town of Riverton) is split into four sets of six. Each participant sees 8 posts. Each part contains one correct and one wrong label, so each participant sees four wrong labels: two \emph{false alarms} (a true post labeled misleading) and two \emph{misses} (a false post labeled accurate). We held the following constant across conditions:
+\begin{itemize}[leftmargin=1.2em]
+  \item The post-card, label and button layout, and a fixed-height explanation box (even in \cond{A}).
+  \item The 800\,ms delay before each label.
+  \item An identical optional fact sheet in every condition.
+  \item Text-only posts with fixed like and repost counts.
+  \item Scripted labels and explanations with word-count rules.
+  \item The wording of the decision and questionnaire items, and one software version for all sessions.
+\end{itemize}
+Verified badges and sensational wording were deliberately balanced so that they are \emph{not} reliable cues; only the fact sheet (or \cond{C}'s \emph{Claim vs.\ record} row) reliably reveals the truth. We did not control device, surroundings, or whether participants chose to open the fact sheet.
+
+\subsection{Design and counterbalancing}
+We used a \textbf{within-subjects} design: every participant experienced all four conditions. Within-subjects removes between-person variance in trust, which is large, and so fits a small sample. Its risk is order and carryover effects. Condition order was counterbalanced with a $4\times4$ \textbf{Williams Latin square}~\cite{williams1949}, which places every condition once in each position and makes every condition follow every other condition once. The four orders are \cond{ABDC}, \cond{BCAD}, \cond{CDBA} and \cond{DACB}. Participant numbers are assigned in sequence and map to orders cyclically. In addition, the post sets rotate across conditions every four participants, so that no set is always paired with the same interface. Within a part, the order of the two posts is shuffled with a seed derived from the participant number. In our sample all four orders were used, by 5, 5, 5 and 4 participants respectively.
+
+\subsection{Questionnaires: when and how}
+\label{sec:questionnaire}
+We used two questionnaires, both administered in the app:
+\begin{itemize}[leftmargin=1.2em]
+  \item \textbf{Per-part (feedback) questionnaire.} Given right after each of the four parts, so that ratings refer to the interface just used. It has 16 required ratings: 12 trust items, 2 fairness items, tension and frustration. Items are Likert chips (1--7), except frustration, which is a 0--100 slider that must be moved deliberately.
+  \item \textbf{Final (background and opinion) questionnaire.} Given once at the end, before the debrief so that the deception does not affect the answers. It mixes multiple-choice items (age, gender, education, social-media use, exposure to labels, preferred part) and an open-ended comment box.
+\end{itemize}
+Per-trial confidence is collected immediately after each decision. All items are reproduced in Appendices~\ref{app:background} and~\ref{app:feedback}.
+
+\subsection{Consent}
+\label{sec:consent}
+Every participant had to give informed consent before seeing any study material. The consent page (Appendix~\ref{app:consent}) states:
+\begin{itemize}[leftmargin=1.2em]
+  \item the purpose and procedure;
+  \item that all posts, people and places are fictional and some claims are untrue;
+  \item that parts of the study will be explained fully at the end;
+  \item the possible discomfort (tension or frustration);
+  \item what data are stored (no names, a hashed code only, group-level reporting);
+  \item that participation is voluntary and participants can withdraw at any time without penalty;
+  \item the eligibility requirement (18+).
+\end{itemize}
+Consent is \emph{signed electronically}: the participant must tick ``I am 18 or older and I agree to take part'' and click \emph{Continue}. The server stores the consent timestamp with the session. Declining ends the study with no data recorded. Because the design withholds information (planted errors), a full debrief follows.
+
+\subsection{Analysis plan}
+Each participant contributes two trials per condition, so the reliance proportions take only the values 0, .5 or 1, and the Likert means are bounded. We therefore use \textbf{non-parametric} tests as primary:
+\begin{itemize}[leftmargin=1.2em]
+  \item the Friedman test~\cite{friedman1937}, with Kendall's $W$ as the effect size, for appropriate reliance, confidence, time, trust, fairness, tension and frustration;
+  \item Cochran's $Q$~\cite{cochran1950} for the binary rejection and acceptance outcomes;
+  \item a one-way repeated-measures ANOVA (partial $\eta^2$) as a parametric check, with residuals tested for normality (Shapiro--Wilk).
+\end{itemize}
+Post hoc comparisons use Wilcoxon signed-rank tests with Holm correction~\cite{holm1979}. Overall detection is tested against chance with an exact binomial test. We report means, medians and SDs for every measure.
+
+\input{results}
+
+\begin{acks}
+We thank all participants.
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{../references}
+
+\appendix
+\input{appendix}
+
+\end{document}

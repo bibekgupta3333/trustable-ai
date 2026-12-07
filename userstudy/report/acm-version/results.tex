@@ -1,0 +1,159 @@
+%% ===================================================================
+\section{Results}
+\label{sec:results}
+
+All numbers are produced by \texttt{userstudy/analysis/analyze.py} from the exported data and can be reproduced by running that script. We analyzed every completed, non-pilot session. Each participant contributes 8 trials (2 per condition) and 4 per-part questionnaires, giving 152 trials and 76 questionnaires in total.
+
+\subsection{Participants}
+Nineteen participants completed the study (Table~\ref{tab:demo}). Fourteen were aged 25--34, three 18--24 and two 35--44. Thirteen identified as men, five as women and one did not answer, so the sample leans male. Seventeen held a graduate degree. All nineteen use social media daily or several times a day, and seventeen had at least some prior exposure to fact-check labels on real platforms. The median session lasted 15.8 minutes (range 3.9--70.0, including any breaks).
+
+\begin{table}[t]
+  \caption{Participant characteristics from the background questionnaire ($N=19$).}
+  \label{tab:demo}
+  \small
+  \input{../tables/tab_demographics}
+\end{table}
+
+\subsection{Descriptive statistics}
+Table~\ref{tab:desc} gives the mean and standard deviation, and Table~\ref{tab:median} the median and interquartile range, of every dependent variable by condition. Differences between conditions are small compared with the variability between participants. Trust means, for example, range only from 3.97 (\cond{A}) to 4.25 (\cond{B}) on a 7-point scale, with standard deviations of 0.6--1.0.
+
+\begin{table*}[t]
+  \caption{Descriptive statistics by condition: $M$ ($SD$) across $N=19$ participants. Reliance measures are per-condition proportions of 2 trials (possible values 0, .5, 1) or single-trial 0/1 outcomes. Decision time is each participant's median over the condition's trials, with hidden-tab time removed.}
+  \label{tab:desc}
+  \small
+  \input{../tables/tab_descriptives}
+\end{table*}
+
+\begin{table*}[t]
+  \caption{Medians [first quartile, third quartile] by condition ($N=19$).}
+  \label{tab:median}
+  \small
+  \input{../tables/tab_descriptives_median}
+\end{table*}
+
+\subsection{RQ1: Appropriate reliance}
+Appropriate reliance was between .55 and .66 in every condition (\cond{A} .61, \cond{B} .66, \cond{C} .55, \cond{D} .66; Figure~\ref{fig:reliance}, left). The Friedman test found no difference, $\chi^2(3)=1.11$, $p=.775$, Kendall's $W=.019$. \textbf{We fail to reject $H_{0,1}$.} Position in the session (part 1--4) also had no effect on reliance ($\chi^2(3)=0.65$, $p=.884$), so there was no strong learning or fatigue effect.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig_reliance.pdf}
+  \caption{Reliance outcomes by condition (means with 95\% bootstrap CIs; the dashed line marks .5). Left: appropriate reliance. Middle: rejection of the wrong label. Right: acceptance of the correct label. No omnibus difference is significant.}
+  \label{fig:reliance}
+  \Description{Three bar charts of proportions by condition A to D with error bars. Appropriate reliance is about 0.55 to 0.66 in all conditions. Wrong-label rejection is highest in A and D (0.58) and lowest in C (0.32). Correct-label acceptance is lowest in A (0.63) and highest in B (0.95).}
+\end{figure*}
+
+\subsection{RQ2: Catching wrong labels}
+Wrong-label rejection was descriptively highest with the label alone and the counterfactual (\cond{A} and \cond{D}, 11/19 each) and lowest with the static reason and the interactive breakdown (\cond{B} 7/19, \cond{C} 6/19; Figure~\ref{fig:reliance}, middle). Cochran's $Q(3)=5.30$, $p=.151$, so \textbf{we fail to reject $H_{0,2}$}. The mirror-image pattern appeared for correct labels: \cond{B} was accepted on 18 of 19 trials, but \cond{A} only on 12/19 ($Q(3)=5.23$, $p=.156$). Taken together, the static reason descriptively pushed decisions toward \emph{agreeing}, whether or not the label was right. This matches the direction we predicted, but it is not statistically reliable at this sample size.
+
+Pooled over conditions, participants rejected 35 of 76 wrong labels (.46, 95\% CI [.35, .58]). A one-sided exact binomial test against chance gives $p=.789$, so \textbf{we fail to reject $H_{0,5}$}: detection did not exceed chance. Participants agreed with correct labels on 78\% of trials but with wrong labels on 54\% (Figure~\ref{fig:overreliance}). A within-participant Wilcoxon signed-rank test puts this difference just short of significance, $z=1.94$, $p=.052$, $r=.45$. Participants therefore followed more than half of the wrong AI labels, which is substantial overreliance, and their tendency to agree more with correct labels is not statistically reliable.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{../figures/fig_overreliance.pdf}
+  \caption{Agreement with the AI label when it was correct vs.\ wrong. Points are participants; lines connect each participant's two rates. Diamonds show means with 95\% CIs. Wilcoxon $p=.052$.}
+  \label{fig:overreliance}
+  \Description{Paired dot plot. Agreement with correct labels averages 0.78; agreement with wrong labels averages 0.54. Most participant lines slope downward.}
+\end{figure}
+
+\paragraph{Error type.} Under our counterbalancing scheme, the error type assigned to each condition alternates between successive 16-participant cycles. Participants 1--16 form the first cycle, in which \cond{A} and \cond{C} carried a \emph{false alarm} and \cond{B} and \cond{D} a \emph{miss}; only participants 17--19 fall in the second cycle, where this is reversed. In this dataset, therefore, 16 of the 19 wrong labels in \cond{A} and \cond{C} were false alarms, and 16 of the 19 in \cond{B} and \cond{D} were misses. Overall, false alarms (19/38) and misses (16/38) were rejected at similar rates, which suggests that error type alone does not explain the pattern across conditions. Condition and error type remain largely confounded, however, and cannot be fully separated in this sample.
+
+\subsection{RQ3: Trust}
+Trust in the AI labels was moderate in every condition: \cond{A} 3.97, \cond{B} 4.25, \cond{C} 4.11, \cond{D} 4.22 (Figure~\ref{fig:trustfair}, top). Neither the Friedman test ($\chi^2(3)=1.12$, $p=.772$, $W=.020$) nor the repeated-measures ANOVA (Greenhouse--Geisser corrected, $F(1.73,31.10)=1.30$, $p=.284$, $\eta^2_p=.067$) was significant. \textbf{We fail to reject $H_{0,3}$.} The adapted Jian scale was internally consistent: Cronbach's $\alpha=.85$ pooled, and .73--.88 within each condition. The null result is therefore unlikely to reflect an unreliable measure.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{../figures/fig_trust_fairness.pdf}
+  \caption{Trust (top) and perceived fairness (bottom) by condition. Boxes show the median and IQR; points are participants, joined by gray lines; diamonds are means.}
+  \label{fig:trustfair}
+  \Description{Box plots with individual points. Trust medians are about 4.2 in every condition. Fairness medians are 4.5 to 5, with the lowest values in condition C.}
+\end{figure}
+
+\subsection{RQ4: Fairness, tension and frustration}
+Perceived fairness was descriptively lowest for the interactive \cond{C} (4.47) and highest for \cond{A} and \cond{B} (4.82). The difference was not significant: Friedman $\chi^2(3)=3.88$, $p=.275$, $W=.068$; RM ANOVA $F(3,54)=0.88$, $p=.460$. \textbf{We fail to reject $H_{0,4}$.} Tension was descriptively highest in \cond{A} (3.63) and lowest in \cond{D} (3.21), and frustration was highest in \cond{A} (39.0/100) and lowest in \cond{C} (29.2/100) (Figure~\ref{fig:affect}). Neither difference was significant (tension $p=.717$; frustration $p=.212$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{../figures/fig_affect.pdf}
+  \caption{Tension (1--7, top) and NASA-TLX frustration (0--100, bottom) by condition.}
+  \label{fig:affect}
+  \Description{Box plots. Tension medians are 3 to 4 in all conditions. Frustration medians are 20 to 30 out of 100, with the most spread in condition A.}
+\end{figure}
+
+\subsection{Confidence and decision time}
+Confidence was similar in every condition (5.08--5.68 out of 7; Friedman $p=.839$). Typical (median) decision times were 18--24\,s per post. Means were inflated in \cond{B} and \cond{D} by a few very long trials (Table~\ref{tab:desc}), but the conditions did not differ (Friedman $p=.701$; RM ANOVA on log time $p=.321$). The result is the same when the 8 trials flagged for a hidden tab or a duration over 120\,s are removed (Friedman $p=.481$). Figure~\ref{fig:conftime} shows both measures.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{../figures/fig_confidence_time.pdf}
+  \caption{Confidence (top) and per-participant median decision time (bottom) by condition.}
+  \label{fig:conftime}
+  \Description{Box plots. Confidence is about 5 to 6 in all conditions. Decision times cluster around 15 to 30 seconds, with a few participants above 100 seconds in B and D.}
+\end{figure}
+
+\subsection{How participants used the evidence (exploratory)}
+Participants opened the optional fact sheet on 35\% of trials (53/152), least often in \cond{A} and \cond{C} (29\% each) and most often in \cond{B} (50\%) (Table~\ref{tab:process}). This difference in fact-sheet use across conditions was significant (Friedman $\chi^2(3)=8.43$, $p=.038$, $W=.15$), a post hoc finding not covered by our hypotheses. In \cond{C}, \emph{Why?} was opened on 20 of 38 trials, and by 11 of the 19 participants. Opening the fact sheet was strongly associated with catching a wrong label: wrong labels were rejected on 22 of 31 trials when the fact sheet was opened, against 13 of 45 when it was not (odds ratio 6.02, Fisher $p<.001$; Table~\ref{tab:fisher}). Opening \emph{Why?} was \emph{not} associated with better decisions (wrong-label trials: 2/9 when opened vs.\ 4/10 when not, $p=.628$). Because trials are nested in participants and use of the evidence was self-selected, these associations are descriptive, not causal.
+
+\begin{table*}[t]
+  \caption{Use of the fact sheet and the \emph{Why?} panel by condition.}
+  \label{tab:process}
+  \small
+  \input{../tables/tab_process}
+\end{table*}
+
+\begin{table*}[t]
+  \caption{Correct decisions by whether evidence was opened. Correct means agreeing with a correct label or rejecting a wrong one. Fisher exact tests treat trials as independent and are descriptive only.}
+  \label{tab:fisher}
+  \small
+  \input{../tables/tab_process_fisher}
+\end{table*}
+
+\subsection{Subjective data: preference and comments}
+When asked which part they preferred, 11 of 19 participants chose the interactive \cond{C}. Five chose the static reason \cond{B}, one \cond{A} and one \cond{D} (Figure~\ref{fig:pref}). This distribution differs from uniform: $\chi^2(3)=14.89$, $p=.002$, and the exact multinomial $p=.002$, which we prefer because the expected counts are small. Only one participant wrote a comment, and it gave no substantive feedback.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{../figures/fig_preference.pdf}
+  \caption{Preferred explanation style, chosen in the final questionnaire ($N=19$).}
+  \label{fig:pref}
+  \Description{Bar chart: C Interactive Why? 11, B Static reason 5, A Label only 1, D Counterfactual 1.}
+\end{figure}
+
+\subsection{Summary of hypothesis tests}
+Table~\ref{tab:tests} lists every test. \textbf{Can we reject the null hypotheses?} We cannot reject $H_{0,1}$ (reliance), $H_{0,2}$ (wrong-label rejection), $H_{0,3}$ (trust), $H_{0,4}$ (fairness) or $H_{0,5}$ (detection at chance). We \emph{can} reject one null that was not among our main hypotheses: that all styles are equally preferred ($p=.002$). The difference between agreement with correct and wrong labels narrowly missed significance ($p=.052$). Post hoc pairwise tests were not interpreted, because no omnibus test was significant. The largest exploratory difference, correct-label acceptance in \cond{A} vs.\ \cond{B}, had an unadjusted $p=.053$ and a Holm-adjusted $p=.320$.
+
+\begin{table*}[t]
+  \caption{Hypothesis tests ($N=19$, $\alpha=.05$). Friedman and Cochran's $Q$ are the primary tests; the RM ANOVA is a parametric companion (GG = Greenhouse--Geisser corrected when Mauchly's test was significant). Kendall's $W=\chi^2/(N(k-1))$; $\eta^2_Q=Q/(N(k-1))$. The binomial test pools trials across participants.}
+  \label{tab:tests}
+  \small
+  \input{../tables/tab_tests}
+\end{table*}
+
+%% ===================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{What the data indicate.} The four explanation interfaces did not measurably change \emph{how well} people relied on the AI labels, how much they trusted them, or how fair they found them. Across all interfaces, people followed more than half of the wrong labels, and their detection did not exceed chance. They agreed somewhat more with correct labels than with wrong ones (78\% vs.\ 54\%), but this difference was not statistically reliable ($p=.052$). This combination is the pattern of overreliance that motivates research on appropriate reliance~\cite{parasuraman1997,lee2004}. The static reason (\cond{B}) produced the most ``agree'' decisions on both kinds of label: 18 of 19 correct labels were accepted, but only 7 of 19 wrong labels were rejected. It was also rated, descriptively, the most trustworthy and (with \cond{A}) the fairest. This is the direction predicted by work showing that a confident justification increases acceptance regardless of correctness~\cite{bansal2021,eiband2019}. With nineteen participants, however, it remains a trend; the correct-label acceptance difference was not significant ($p=.156$).
+
+\paragraph{Preference is not performance.} The clearest result is that participants \emph{preferred} the interactive \emph{Why?} interface, although it did not improve their decisions. Opening \emph{Why?} was not associated with correct decisions, whereas opening the fact sheet was, and strongly (odds ratio of about 6). Buçinca et~al.\ report the same dissociation between preference and performance~\cite{bucinca2021}, and it fits the observation that subjective ratings do not predict decision quality. Explanations help when they make verification cheap~\cite{vasconcelos2023,fok2024}. Here, the decisive evidence was the source document, and participants who looked at it did much better. A design implication is to bring the verifying evidence to the user, instead of adding more explanation of the AI's reasoning.
+
+\paragraph{Why the null results should not be read as ``no effect''.} A non-significant test is not evidence that the conditions are equivalent. Our power is limited: there are 19 participants and a single wrong-label trial per participant and condition, so each rejection score is 0 or 1. The observed effects are small and imprecise: Kendall's $W=.02$ for trust, $W=.08$ for frustration, and $\eta^2_Q=.09$ for both wrong-label rejection and correct-label acceptance. Much larger samples would be needed to detect effects of this size.
+
+\subsection{Validity}
+\label{sec:validity}
+\paragraph{Internal validity.} The within-subjects design and Williams counterbalancing control for individual differences and distribute order effects; all four orders were used (by 5, 5, 5 and 4 participants). Assignment was automatic and scripted, and identical layouts, timing and evidence access held the rest of the interface constant. The main threats are the following:
+\begin{itemize}[leftmargin=1.2em]
+  \item The \textbf{error-type confound} in this sample (Section~\ref{sec:results}), because the second counterbalancing cycle has only three participants.
+  \item Condition \cond{C} is an \emph{interface package}: its \emph{Claim vs.\ record} row adds factual evidence as well as interactivity, so any \cond{C} effect cannot be attributed to interactivity alone.
+  \item Different posts appear in different conditions; set rotation balances this only partly with $N=19$.
+  \item Carryover: strategies learned in \cond{C} may transfer to later parts.
+  \item Self-selected use of the fact sheet and \emph{Why?} panel.
+\end{itemize}
+
+\paragraph{External validity.} The posts were fictional, text-only and low-stakes, and they concern a made-up town. The AI was simulated. The sample is a small convenience sample of young, highly educated participants who lean male, so the results may not generalize to the broader population of social-media users or to real platforms. The remote, self-paced setting increases ecological realism but reduces control over attention and devices.
+
+\subsection{Limitations and next steps}
+Our sample of 19 completed sessions meets the course minimum of 10 but is below the 32 needed for full counterbalancing; three sessions were abandoned before any trial and one was still in progress at export, and all four are excluded. The analysis script is fully reproducible and can be re-run as sessions complete. Our records do not document institutional (IRB) review, and consent was given through an electronic checkbox rather than a handwritten signature. Future work should complete at least two counterbalancing cycles to break the error-type confound, add a static condition with the same factual content as \cond{C}, and use more wrong-label trials per condition, so that error detection is measured with more than a single trial.
+
+%% ===================================================================
+\section{Conclusion}
+We asked whether the way an AI fact-check label explains itself changes how appropriately people rely on it. With nineteen participants and four interfaces, we found no reliable differences in appropriate reliance, error detection, trust or fairness, so we cannot reject our null hypotheses. Participants nonetheless followed more than half of the wrong labels. They clearly preferred an interactive \emph{Why?} panel that did not improve their decisions, and they caught errors far more often when they checked the underlying fact sheet. Explanations alone did not protect users from a wrong AI. Making the evidence easy to check is the more promising direction.
