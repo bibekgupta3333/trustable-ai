@@ -56,15 +56,20 @@ def _pick_serif():
 
 
 SERIF = None
+# Overridable by a caller (e.g. paper_figures.py): body-font name and the word for the IV levels.
+SERIF_OVERRIDE = None
+MATH_FONTSET = "cm"
+PDF_FONTTYPE = 42
+TERM = "condition"
 
 
 def style():
     global SERIF
-    SERIF = _pick_serif()
+    SERIF = SERIF_OVERRIDE or _pick_serif()
     plt.rcParams.update({
         "font.family": "serif",
         "font.serif": [SERIF, "CMU Serif", "Computer Modern Roman", "DejaVu Serif"],
-        "mathtext.fontset": "cm",
+        "mathtext.fontset": MATH_FONTSET,
         "axes.unicode_minus": False,
         "axes.formatter.use_mathtext": True,
         "font.size": 9, "axes.titlesize": 9.5, "axes.labelsize": 9,
@@ -78,7 +83,7 @@ def style():
         "legend.frameon": False, "legend.handlelength": 1.2, "legend.handletextpad": 0.4,
         "legend.columnspacing": 1.4,
         "lines.solid_capstyle": "round",
-        "pdf.fonttype": 42, "ps.fonttype": 42,
+        "pdf.fonttype": PDF_FONTTYPE, "ps.fonttype": PDF_FONTTYPE,
         "savefig.dpi": PNG_DPI, "savefig.bbox": None, "savefig.pad_inches": 0.0,
         "figure.constrained_layout.h_pad": 0.04, "figure.constrained_layout.w_pad": 0.04,
         "figure.constrained_layout.hspace": 0.04, "figure.constrained_layout.wspace": 0.06,
@@ -338,7 +343,7 @@ def fig_preference(R, fig_dir):
     mx = max(counts.values())
     ax.set_xlim(0, mx + 3)
     ax.set_xticks(np.arange(0, mx + 3, 2))
-    ax.set_xlabel(f"Participants preferring the condition ($n$ = {n} of {R['meta']['N']})")
+    ax.set_xlabel(f"Participants preferring the {TERM} ($n$ = {n} of {R['meta']['N']})")
     ax.set_title(rf"Exact multinomial test vs. uniform: {fmt_p(pr['exact_multinomial_p'])}"
                  rf" ($\chi^2$({pr['df']}) = {pr['chi2']:.2f})", loc="left", fontsize=8.2, color="0.3")
     save(fig, fig_dir, "fig_preference")
@@ -420,9 +425,9 @@ def fig_factsheet(trials, R, fig_dir):
     why = wC["explanationOpened"].fillna(False).astype(bool)
     proc = R["process"]
     panels = [
-        ("a", "Fact sheet, all conditions", fs, wrong["correct"].astype(bool), proc["fisher_factsheet_wrong_trials"],
+        ("a", f"Fact sheet, all {TERM}s", fs, wrong["correct"].astype(bool), proc["fisher_factsheet_wrong_trials"],
          NEUTRAL, "Fact sheet"),
-        ("b", "Why? panel, condition C",
+        ("b", f"Why? panel, {TERM} C",
          why, wC["correct"].astype(bool), proc["fisher_why_wrong_trials_C"], COLORS["C"], "Why? panel"),
     ]
     fig, axes = plt.subplots(1, 2, figsize=(FULL_W, 2.9), layout="constrained", sharey=True)

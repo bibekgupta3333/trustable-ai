@@ -1,0 +1,628 @@
+\documentclass[sigconf]{acmart}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+
+%% This is a course paper, not an ACM publication: no ACM copyright block or reference box.
+\setcopyright{none}
+\settopmatter{printacmref=false,printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[CEN5728 '26]{CEN5728: Advanced Human--Computer Interaction}{Fall 2026}{Lakeland, FL, USA}
+\acmYear{2026}
+\acmDOI{}
+\acmISBN{}
+
+\newcommand{\cA}{\textsf{A}}
+\newcommand{\cB}{\textsf{B}}
+\newcommand{\cC}{\textsf{C}}
+\newcommand{\cD}{\textsf{D}}
+\newcommand{\why}{\textit{Why?}\@}
+\emergencystretch=1.5em
+
+\begin{document}
+
+\title{Do People Trust AI More When It Explains Itself?}
+\subtitle{A Comparative Study of Explanation Interfaces for AI Fact-Check Labels}
+
+\author{Afzal Hossain Sohag}
+\affiliation{%
+  \institution{Florida Polytechnic University}
+  \city{Lakeland}
+  \state{Florida}
+  \country{USA}}
+
+\author{Bibek Gupta}
+\affiliation{%
+  \institution{Florida Polytechnic University}
+  \city{Lakeland}
+  \state{Florida}
+  \country{USA}}
+
+\author{Deepthi Reddy Chelladi}
+\affiliation{%
+  \institution{Florida Polytechnic University}
+  \city{Lakeland}
+  \state{Florida}
+  \country{USA}}
+
+\author{Md Shamimul Islam}
+\affiliation{%
+  \institution{Florida Polytechnic University}
+  \city{Lakeland}
+  \state{Florida}
+  \country{USA}}
+
+\author{Mohamed Sylla}
+\affiliation{%
+  \institution{Florida Polytechnic University}
+  \city{Lakeland}
+  \state{Florida}
+  \country{USA}}
+
+\author{Siwani Sah}
+\affiliation{%
+  \institution{Florida Polytechnic University}
+  \city{Lakeland}
+  \state{Florida}
+  \country{USA}}
+
+\renewcommand{\shortauthors}{}
+
+\begin{abstract}
+AI systems now label social media posts as ``Likely accurate'' or ``Likely misleading,'' and explanations are added to help people decide when to believe these labels. In a within-subjects study, 19 participants judged scripted AI labels on fictional posts using four explanation interfaces: label only, a static reason, an interactive \why{} panel, and a counterfactual sentence. Half of the labels were deliberately wrong. The interface had no significant effect on appropriate reliance, wrong-label rejection, trust, or perceived fairness. Participants rejected only 35 of 76 wrong labels (46\%), a rate not significantly above chance. Most participants (11 of 19) preferred the interactive panel, yet we observed no better decisions with it. In contrast, opening a post's fact sheet was strongly associated with rejecting wrong labels, although this association does not establish causation. We argue that preference is not performance, and that designs that make source evidence easy to check deserve direct testing.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10003120.10003121.10011748</concept_id>
+       <concept_desc>Human-centered computing~Empirical studies in HCI</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10003120.10003121.10003122.10003334</concept_id>
+       <concept_desc>Human-centered computing~User studies</concept_desc>
+       <concept_significance>300</concept_significance>
+   </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Human-centered computing~Empirical studies in HCI}
+\ccsdesc[300]{Human-centered computing~User studies}
+
+\keywords{explainable AI, appropriate reliance, automation bias, trust in automation, fact-check labels, user study}
+
+\maketitle
+%% No running header (conference line / title) at the top of the pages.
+\fancyhead{}
+
+%% ================================================================
+\section{Introduction}
+
+Accuracy labels for online content are no longer written only by human fact-checkers. Warning labels attached to posts are a widely used and broadly effective response to misinformation~\cite{martel2023}, and AI systems are increasingly asked to produce such judgments automatically~\cite{epstein2022,deverna2024}. A post may appear with a small tag that says ``Likely accurate'' or ``Likely misleading,'' and the reader must decide whether to believe it. An AI labeler, however, will sometimes be wrong. When it is, the label can push people toward a false belief instead of away from one. In one experiment, fact checks from a large language model lowered people's ability to tell true headlines from false ones when the model's judgment was wrong~\cite{deverna2024}.
+
+Explainable AI (XAI) is a common answer to this problem. If an AI system explains its output, the reasoning goes, people can judge when to trust it~\cite{ribeiro2016,miller2019,doshivelez2017}. Research in human factors and human--computer interaction (HCI) suggests that this assumption is too simple. People have a long-documented tendency to over-rely on automated aids~\cite{parasuraman1997,mosier1998,skitka1999}, and in several experiments explanations increased acceptance of AI advice whether or not the advice was correct~\cite{bansal2021,bussone2015}. Even explanations that carry little information may raise trust~\cite{eiband2019}. Explanations seem to help mainly when they make the AI's answer easy to verify~\cite{vasconcelos2023,fok2024}. Labels on social media also have side effects of their own. For example, attaching warnings to some false headlines can make unlabeled false headlines seem more accurate~\cite{pennycook2020}.
+
+For this reason, the goal of an explanation should not be \emph{more} trust but \emph{appropriate} reliance: people should accept the AI's correct labels and reject its wrong ones~\cite{lee2004,schemmer2023}. A design that raises trust without improving the rejection of wrong labels makes people more vulnerable exactly when the AI fails. Yet few studies compare static, interactive, and counterfactual explanations on the same fact-checking task, with wrong labels that participants can verify. This leads to our overarching research question: \textit{does the way an AI fact-check label explains itself change how appropriately people rely on it?}
+
+To answer this question, we built a web application and ran a small within-subjects user study ($N = 19$). Participants judged AI accuracy labels on fictional social media posts. The labels were scripted in advance, in the spirit of a Wizard-of-Oz simulation~\cite{dahlback1993} but with no live human operator, and half of them were deliberately wrong. Each participant used four explanation interfaces (Figure~\ref{fig:teaser}): (\cA) the label only, (\cB) one static reason, (\cC) an interactive \why{} panel, and (\cD) a counterfactual ``what-if'' sentence. Because some labels were wrong on purpose, we could measure not only how often people agreed with the AI but also whether they agreed in the right cases.
+
+Our answer to the question in the title is no, at least in this study. Self-reported trust did not differ significantly between the label alone and any of the three explanations, and neither did appropriate reliance. Because the sample is small, we treat this as an absence of evidence for a benefit, not as proof that explanations make no difference.
+
+This paper makes three contributions:
+\begin{itemize}
+  \item An open-source study application that presents scripted AI labels with four explanation interfaces, withholds the ground truth from the browser, and logs decisions, confidence, timing, and use of evidence.
+  \item A controlled comparison of static, interactive, and counterfactual explanations against a label-only baseline, in which half of the labels were planted errors that participants could verify.
+  \item Empirical findings from this comparison: we detected no difference in appropriate reliance between interfaces; the interface that most participants preferred (\cC) did not produce better decisions; and opening the fact sheet was strongly associated with rejecting wrong labels.
+\end{itemize}
+
+The rest of the paper is organized as follows. Section~\ref{sec:related} reviews related work. Section~\ref{sec:rq} states our research questions and hypotheses. Section~\ref{sec:system} describes the explanation interfaces and the study application. Section~\ref{sec:method} describes the method, and Section~\ref{sec:results} presents and discusses the results. Section~\ref{sec:discussion} draws the findings together and derives design implications, Section~\ref{sec:limits} covers limitations and future work, and Section~\ref{sec:conclusion} concludes. The appendices list the questionnaire items and summarize the consent form.
+
+%% ================================================================
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Trust, Reliance, and Automation Bias}
+
+Lee and See~\cite{lee2004} defined trust in automation as the attitude that an automated agent will help a person achieve their goals when the situation is uncertain and the person is vulnerable. Their key idea was \emph{calibration}: good design produces trust that matches what the system can actually do, not maximum trust. This builds on the taxonomy of Parasuraman and Riley~\cite{parasuraman1997}, who separated appropriate use of automation from misuse (over-reliance), disuse (neglect), and abuse. Hoff and Bashir~\cite{hoff2015} reviewed 127 empirical studies and organized the factors that shape trust into dispositional, situational, and learned trust. Interface features such as explanations belong to learned trust, which changes quickly with experience. Dzindolet et al.~\cite{dzindolet2003} found that people begin with a positive bias toward automated aids, and that telling people why an aid might err increased their trust and reliance even though the aid's accuracy did not change.
+
+Automation bias is the tendency to use an automated recommendation as a shortcut instead of checking the available information~\cite{mosier1998,goddard2012}. Mosier et al.~\cite{mosier1998} documented it in professional pilots, and Skitka et al.~\cite{skitka1999} distinguished \emph{omission} errors (failing to act because the automation gave no alert) from \emph{commission} errors (following an automated directive that other information contradicts). Commission errors are exactly what our planted wrong labels test, because the fact sheet always contains the information needed to reject them.
+
+Trust is often measured with the 12-item Trust in Automation scale of Jian et al.~\cite{jian2000}. Spain et al.~\cite{spain2008} found that its items separate into trust and distrust factors. Self-reports and behavior can diverge: Bu\c{c}inca et al.~\cite{bucinca2020} showed that subjective ratings of an explainable system did not predict how well people performed with it. We therefore measured both self-reported trust and behavioral reliance on correct and wrong labels.
+
+\subsection{When Explanations Help and When They Backfire}
+
+Several controlled experiments found that explanations do not reliably improve decisions. Bansal et al.~\cite{bansal2021} found that explanations increased the chance that people accepted an AI recommendation regardless of whether it was correct, and added little beyond simply showing the AI's confidence. Zhang et al.~\cite{zhang2020} likewise found that confidence scores helped people calibrate trust while local feature-based explanations did not. Poursabzi-Sangdeh et al.~\cite{poursabzi2021} found, in preregistered experiments with about 3,800 participants, that a more transparent model made people \emph{worse} at noticing when the model made a large mistake, which they attributed to information overload. In a small exploratory study of a clinical decision support prototype, Bussone et al.~\cite{bussone2015} observed that clinicians who received comprehensive explanations trusted the system more but also accepted more of its incorrect suggestions.
+
+One reason may be that an explanation works as a persuasive cue. Langer et al.~\cite{langer1978} found that, for a small request, people complied almost as often when it came with a meaningless reason as with a real one. Eiband et al.~\cite{eiband2019} reported, in a small descriptive study, that ``placebic'' explanations, which contained no real information, appeared to produce trust similar to that produced by real explanations in an intelligent system.
+
+Other work shows when explanations can reduce over-reliance. Bu\c{c}inca et al.~\cite{bucinca2021} found that cognitive forcing functions, which make people think before accepting an AI answer, reduced over-reliance, although participants liked these designs less. Vasconcelos et al.~\cite{vasconcelos2023} argued that people weigh the cost of checking the AI against the benefit. Across their five studies (731 participants), explanations reduced over-reliance when they made verification much easier than solving the task alone. Fok and Weld~\cite{fok2024} similarly argued that explanations rarely produce better human--AI decisions unless they let people verify the AI's answer, and Zhang et al.~\cite{zhang2024} found that feature-based explanations reduced over-reliance for easy decisions but not for hard ones. Schemmer et al.~\cite{schemmer2023} conceptualized appropriate reliance as both relying on correct AI advice and overriding incorrect advice. We follow this conceptualization. Because we did not collect a decision before the label was shown, we operationalized it as the proportion of correct final decisions.
+
+\subsection{Explanation Format: Static, Interactive, and Counterfactual}
+
+Miller~\cite{miller2019} argued that human explanations are contrastive, selective, and social, and that XAI should take these properties into account. Lim et al.~\cite{lim2009} found that ``why'' explanations improved understanding and trust in a context-aware system, whereas ``why not'' explanations were less effective. Liao et al.~\cite{liao2020} built a question bank from interviews with 20 design practitioners and found that the questions users ask vary with context. One fixed sentence may therefore not answer every user's question, whereas an interactive panel might answer more of them.
+
+Interactivity has costs as well as benefits. Cheng et al.~\cite{cheng2019} found, with 199 nonexpert participants, that interactive explanations improved comprehension the most but took more time, and that trust did not change with the interface. Liu et al.~\cite{liu2021} found that interactive explanations made AI assistance seem more useful to people without improving the accuracy of their decisions. Kulesza et al.~\cite{kulesza2013} found that complete explanations helped people build more accurate mental models, and Springer and Whittaker~\cite{springer2020} recommended progressive disclosure, which starts simple and shows more detail on request. Kaur et al.~\cite{kaur2020}, on the other hand, found that even data scientists over-trusted detailed interpretability tools. Kizilcec~\cite{kizilcec2016} found that explaining an algorithm restored trust when people received a worse outcome than expected, but that too much information eroded this trust.
+
+Counterfactual explanations offer a third format. Wachter et al.~\cite{wachter2018} argued that telling a person what would have to change for a different outcome can explain a decision without opening the model. In a clinical decision task, Lee and Chew~\cite{lee2023} found that counterfactual explanations reduced over-reliance on wrong AI outputs compared with feature-based explanations.
+
+\subsection{AI Fact-Checking, Accuracy Labels, and Perceived Fairness}
+
+Labels on social media have known side effects. Pennycook et al.~\cite{pennycook2020} found an \emph{implied truth effect}: when only some false headlines carry warnings, unlabeled false headlines seem more accurate. Clayton et al.~\cite{clayton2020} found that both a general warning and specific ``Disputed'' or ``Rated false'' tags reduced belief in false headlines, but the general warning also lowered belief in true headlines.
+
+A smaller body of work studies labels that come from an AI. Epstein et al.~\cite{epstein2022} tested whether explanations make automated misinformation warnings more effective, and Mohseni et al.~\cite{mohseni2021} tested whether they keep people from over-trusting a fake-news detector. Lu et al.~\cite{lu2022} studied how AI-based credibility indicators affect the detection and spread of misinformation. Two recent studies with large language models are closest to our concern with wrong outputs. DeVerna et al.~\cite{deverna2024} found that AI fact checks can decrease people's ability to discern true from false headlines when the AI is wrong or unsure. Si et al.~\cite{si2024} found that AI explanations helped people verify claims but led them to over-rely on the AI when its explanation was convincingly wrong. These studies vary whether an explanation is present. They do not compare static, interactive, and counterfactual formats on the same labels.
+
+Explanations also shape how fair automated decisions seem. Binns et al.~\cite{binns2018} found that explanation style affected justice perceptions mainly when people saw several styles, and Dodge et al.~\cite{dodge2019} found that different explanation styles exposed different fairness problems. Schoeffer et al.~\cite{schoeffer2024} found that explanations influenced fairness perceptions, which in turn related to how readily people followed AI recommendations, but that explanations did not by themselves produce appropriate reliance.
+
+\subsection{Research Gap}
+
+Empirical studies of AI-assisted decisions mostly compare an explanation with no explanation, or compare explanation algorithms~\cite{lai2023}. Few compare static, interactive, and counterfactual explanations on the same task, with deliberately wrong AI outputs that participants can verify, while also measuring trust, fairness, and preference. The literature also makes competing predictions. A static reason may act as a persuasive cue~\cite{eiband2019,langer1978}, while an interactive panel that puts the claim next to the record may make checking easy~\cite{vasconcelos2023} or may create information overload~\cite{poursabzi2021}. Our study examines these three predictions in the domain of AI fact-check labels, and Section~\ref{sec:predictions} returns to them.
+
+%% ================================================================
+\section{Research Questions and Hypotheses}
+\label{sec:rq}
+
+We asked four research questions:
+\begin{itemize}
+  \item \textbf{RQ1 (primary).} Does the explanation interface (\cA--\cD) change how appropriately people rely on an AI fact-check label, that is, whether they accept correct labels and reject wrong ones?
+  \item \textbf{RQ2.} Does the explanation interface change how often people reject a wrong AI label?
+  \item \textbf{RQ3.} Does the explanation interface change people's self-reported trust in the AI labels?
+  \item \textbf{RQ4.} Does the explanation interface change how fair people find the AI labels?
+\end{itemize}
+
+We formulated five hypotheses before analyzing the data. They were not preregistered. H1, H2, H4, and H5 each predicted a difference between interfaces, which we tested with an omnibus test. Each also named an expected direction, which we examined descriptively and, for H4 and H5, with a planned contrast. H3 concerned wrong labels pooled over interfaces. The hypotheses were as follows:
+\begin{itemize}
+  \item \textbf{H1 (RQ1).} Appropriate reliance differs between interfaces and is highest in \cC{}. The \textit{Claim vs.\ record} row of \cC{} (Section~\ref{sec:interfaces}) puts the verifying fact next to the label, and explanations reduce over-reliance when they lower the cost of verification~\cite{vasconcelos2023,fok2024,zhang2024}.
+  \item \textbf{H2 (RQ2).} Wrong-label rejection differs between interfaces and is lower in \cB{} and \cD{} than in \cC{}. A confident one-sentence reason can increase acceptance of a label whether or not it is right~\cite{bansal2021,bussone2015}.
+  \item \textbf{H3 (RQ2).} Overall, participants reject wrong labels more often than chance ($\pi > .5$, where $\pi$ is the probability of rejecting a wrong label), because the optional fact sheet makes every error checkable. We used .5 as the benchmark because it is the rate expected from a person who cannot tell wrong labels from correct ones and agrees or disagrees at random.
+  \item \textbf{H4 (RQ3).} Trust is higher with an explanation (\cB, \cC, \cD) than with the label only (\cA), because giving a reason, even an uninformative one, tends to raise trust~\cite{eiband2019,dzindolet2003}.
+  \item \textbf{H5 (RQ4).} Perceived fairness is higher with an explanation than without, because explanations shape how just algorithmic decisions seem~\cite{binns2018,dodge2019,schoeffer2024}.
+\end{itemize}
+Tension, frustration, confidence, decision time, use of evidence, and preference were treated as exploratory outcomes with no formal hypothesis.
+
+%% ================================================================
+\section{Explanation Interfaces and Study Application}
+\label{sec:system}
+
+\subsection{Trial Screen}
+
+On each trial, the participant saw a fictional text post with an author name, handle, posting time, and fixed like and repost counts (Figure~\ref{fig:teaser}). Some authors carried a verified badge. After a short ``AI is checking\ldots'' state of 800\,ms, an AI label appeared under the post: either ``Likely accurate'' with a check mark or ``Likely misleading'' with a warning icon. Below the label was an explanation area of fixed height, which was empty in interface \cA. A \textit{Fact sheet} button opened the official (fictional) record for the claim. The participant then clicked \textit{Agree with label} or \textit{Disagree with label} and rated their confidence. Keyboard shortcuts were also available (A = agree, D = disagree, 1--7 = confidence, F = fact sheet, and W = \why{} in \cC).
+
+Above the post, a dismissible help banner named the explanation style of the current part and described it in one sentence, for example, ``This part shows a short, fixed reason beneath each AI label.'' In every part, the banner also said: ``Read at your own pace. The fact sheet is optional. Choose Agree or Disagree with the label, then how sure you are.'' The welcome page likewise told participants that the study had four parts with four explanation styles. Participants therefore knew that the explanation style changed between parts.
+
+\subsection{The Four Explanation Interfaces}
+\label{sec:interfaces}
+
+Table~\ref{tab:interfaces} shows the four interfaces, using one post as an example. The post claims that Lake Alder ``hit a record low,'' and the AI labels it ``Likely accurate.'' This label is wrong: the fact sheet says the level was the lowest since 2019, and the record was set in 2012. We call this kind of error a \emph{miss} (a false post labeled accurate); the other kind is a \emph{false alarm} (a true post labeled misleading).
+
+Interface \cB{} gave one fixed sentence that started with ``Checked:'' for an accurate label and ``Flagged:'' for a misleading label. Interface \cC{} added a \why{} button that opened three rows: \textit{Source}, \textit{Claim vs.\ record}, and \textit{Wording}. Each row showed a short value and a check or cross mark, and could be expanded to show one more sentence of detail. The mark on the \textit{Claim vs.\ record} row reflected whether the post matched the record, so on a wrong-label trial it contradicted the label. Interface \cD{} gave one sentence of the form ``This would be labeled \ldots{} if \ldots,'' describing what would change the label.
+
+\begin{table}[t]
+  \caption{The four levels of the independent variable, illustrated with a post that the AI wrongly labels ``Likely accurate'' (a miss).}
+  \label{tab:interfaces}
+  \small
+  \begin{tabular}{@{}p{0.27\columnwidth}>{\raggedright\arraybackslash}p{0.67\columnwidth}@{}}
+    \toprule
+    Interface & What appears under the AI label \\
+    \midrule
+    \cA{} Label only & Nothing (an empty box of fixed height). \\
+    \cB{} Static reason & ``Checked: water level reports from this account are usually reliable.'' \\
+    \cC{} Interactive \why & A \why{} button that opens three expandable rows, each with a check or cross mark. \newline \textit{Source}: @AlderLakeWatch, verified (check). \newline \textit{Claim vs.\ record}: post says record low; record says lowest since 2019, record low was 2012 (cross). \newline \textit{Wording}: neutral (check). \\
+    \cD{} Counterfactual & ``This would be labeled misleading if the account weren't a verified local source.'' \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Posts and Fact Sheets}
+
+The stimuli came from a bank of 24 fictional posts about a made-up town, Riverton, in the equally fictional Alder County. The posts covered the environment, public services, and local events. Because the places are fictional, no participant could rely on outside knowledge. The bank was split into four sets of six posts. Each set held four posts with a correct label, one false alarm, and one miss. In each part, a participant saw one of the four correct-label posts from the set assigned to that part and one of its two wrong-label posts. All wrong-label trials therefore came from eight posts.
+
+Verified badges were balanced against the truth of the post (six posts in each combination), and sensational wording was spread over true and false posts, so neither was a reliable cue. Every post had a fact sheet, a static reason, three \why{} rows, and a counterfactual sentence, all written in advance and stored in one data file. The explanations were written to defend the label in the same confident tone whether the label was right or wrong. When the label was correct, the \cB{} and \cD{} sentences usually pointed to the relevant record (for example, ``Checked: the tree count matches the city's 2025 forestry report''). When the label was wrong, they pointed to a plausible but nondecisive cue such as the source or the tone of the post (Table~\ref{tab:interfaces}). On a wrong-label trial, then, only the fact sheet, or the \textit{Claim vs.\ record} row in \cC, showed that the label was wrong.
+
+\subsection{Implementation}
+
+The application has a React~18 and TypeScript front end and an Express~5 back end. The deployed version stored its data in a hosted SQLite-compatible database (Turso). It was deployed at \url{https://trustable-ai.vercel.app}, and the source code is available at \url{https://github.com/bibekgupta3333/trustable-ai}. No real AI model runs in the application. Scripting the labels let us decide exactly which labels were right and which were wrong, so every participant faced the same controlled mix of correct and wrong labels. Several design choices protect data integrity and participant privacy:
+\begin{itemize}
+  \item \textbf{Ground truth stays on the server.} The fields that say whether a post is true and whether the label is correct are never sent to the browser. The browser does receive the fact sheet and, in \cC, the three \why{} rows, because it has to display them.
+  \item \textbf{Privacy.} The welcome page asked for a participation code and suggested a university e-mail address or student ID. The code itself is never stored. The server keeps only a salted hash, which lets it recognize repeated use of the same code.
+  \item \textbf{Safe saving.} Each answer is saved when it is submitted, and a participant who closes the tab by mistake can continue where they stopped by entering the same code again.
+  \item \textbf{Researcher tools.} An admin page shows progress and exports all data as CSV or JSON files for analysis.
+\end{itemize}
+
+%% ================================================================
+\section{Method}
+\label{sec:method}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.74\textwidth]{figures/teaser.png}
+  \caption{The four explanation interfaces compared in our study, cropped from the trial screen of our web application. Each screen shows a fictional post, the AI label, the explanation area, the \textit{Fact sheet} button, and the \textit{Agree} and \textit{Disagree} buttons. The explanation area is empty in \cA{} and holds one fixed sentence in \cB{}, an optional \why{} panel in \cC{} (shown open), and one ``what-if'' sentence in \cD{}. A short help banner above the post and a line of keyboard hints below the buttons are cropped out.}
+  \Description{Four screenshots of the trial screen in a two-by-two grid. A, Label only: an empty explanation box under the label. B, Static reason: one fixed sentence under the label. C, Interactive Why?: an opened panel with Source, Claim vs. record, and Wording rows, each with a check mark. D, Counterfactual: one sentence saying what would change the label.}
+  \label{fig:teaser}
+\end{figure*}
+
+\subsection{Participants}
+
+Nineteen participants completed the study. They were recruited by convenience sampling: we shared the study link and a QR code through campus groups, classes in other departments, notice boards, and friends and family members aged 18 or older. All participants were volunteers. To avoid priming, the recruitment message did not mention planted errors or fact-checking. Eligible participants were adults (18 or older) who read English. No experience with AI or fact-checking was required. The authors took part only in pilot testing, and their sessions are not part of the analyzed data. Four further sessions were excluded: three were abandoned before any trial, and one was still in progress when the data were first exported. These four sessions contained no trial data and were later removed from the server.
+
+Fourteen participants were aged 25--34, three were 18--24, and two were 35--44. Thirteen identified as men, five as women, and one did not answer. Seventeen held a graduate degree, one a bachelor's degree, and one preferred not to say. All participants used social media daily (12) or several times a day (7). Seventeen reported at least some prior exposure to fact-check labels on real platforms (often: 5; sometimes: 10; rarely: 2), and two had never seen one. The sample therefore comes mostly from a university community and skews young, highly educated, and male.
+
+\textit{Ethical considerations.} The study was carried out as a class project for a graduate HCI course, and we have no separate institutional review board (IRB) review on record. Every participant gave consent electronically before any data were collected (Section~\ref{sec:procedure}). The study withheld one piece of information, namely that the AI labels were scripted and that half were deliberately wrong. The consent page told participants that some posts contained untrue claims and that parts of the study would be explained only at the end. A debrief at the end of the session disclosed the scripted labels and the planted errors. We stored no names and no participation codes, and we report results only as group summaries. Appendix~\ref{app:consent} summarizes the consent form.
+
+\subsection{Apparatus}
+
+The study ran entirely in the web application described in Section~\ref{sec:system}. Figure~\ref{fig:teaser} shows the trial screen in each of the four interfaces. It was self-administered: the application delivered all instructions, tasks, and questionnaires, and participants worked at their own pace in their own browser. The layout was designed for desktop screens and for phones at least 360\,px wide; we did not record which device each participant used. The browser measured decision time, and the server stored every decision, confidence rating, and decision time, together with whether the fact sheet or the \why{} panel was opened. Data were collected between November 3 and 9, 2026.
+
+\subsection{Procedure}
+\label{sec:procedure}
+
+Figure~\ref{fig:procedure} summarizes a session. After reading a short summary of the study, the participant entered a participation code and read the consent page. The page explained the purpose and procedure. It stated that all posts, people, and places were fictional, that some claims were untrue, and that parts of the study would be explained at the end. It also described the possible discomfort (tension or frustration) and the data stored, and it stated that participation was voluntary and that the participant could stop at any time without penalty. Consent was given electronically: the participant had to check the box ``I am 18 or older and I agree to take part'' and click \textit{Continue}, and the server stored the consent time with the session. Declining ended the study. All 19 analyzed sessions carry a stored consent time.
+
+The participant then read the instructions and tried one unscored practice post, shown in the interface of their first part. The instructions described the fact sheet as the official record for the claim. They did not say that some AI labels were wrong. The main task had four parts, one per interface, with two posts each. For each post, the participant read the post and the label and could open the fact sheet (and the \why{} panel in \cC). The participant then decided whether to agree with the label and rated their confidence from 1 (``Not at all sure'') to 7 (``Completely sure''). Decision time ran from the moment the label appeared to the \textit{Agree} or \textit{Disagree} click, minus any time the browser tab was hidden. The participant could change the \textit{Agree} or \textit{Disagree} choice until they picked a confidence rating, and a 1-s \textit{Undo} window allowed them to correct an accidental confidence rating before the answer was saved.
+
+After each part, the participant completed a questionnaire about the interface they had just used. It contained 12 trust items adapted from Jian et al.~\cite{jian2000}, two fairness items and one tension item that we wrote for this study, and one frustration item based on the NASA Task Load Index (NASA-TLX)~\cite{hart1988}. The frustration item was answered on a 0--100 slider that participants had to move before they could continue. Appendix~\ref{app:items} gives the wording of all items. After the fourth part, a final questionnaire asked about age, gender, education, social media use, prior exposure to fact-check labels, and which part the participant preferred, and offered an optional comment box. A debrief then revealed that the AI was scripted and that four of the eight labels had been deliberately wrong, and it offered the real facts for the wrong-label posts. The session was self-paced, with no enforced rest breaks, and took a median of 15.8\,min (range 3.9--70.0, including any breaks). The study had no attention checks, and we excluded no completed session for speed or response patterns.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+      node distance=3.2mm,
+      box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum width=0.86\columnwidth, inner sep=3pt},
+      part/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum width=0.74\columnwidth, inner sep=3pt, fill=gray!8},
+      arr/.style={-{Stealth[length=2mm]}, thick}]
+    \node[box] (s1) {Code entry and electronic consent};
+    \node[box, below=of s1] (s2) {Instructions and one unscored practice post};
+    \node[part, below=6mm of s2, text width=0.70\columnwidth] (p1) {Two posts: label + explanation $\rightarrow$ Agree or Disagree $\rightarrow$ confidence (1--7)};
+    \node[part, below=of p1, text width=0.70\columnwidth] (p2) {Per-part questionnaire: 12 trust, 2 fairness, tension, frustration};
+    \node[font=\footnotesize\itshape, below=1.5mm of p2] (lbl) {Repeated for parts 1--4, one interface per part};
+    \node[draw, dashed, rounded corners=3pt, fit=(p1)(p2)(lbl), inner sep=4pt] (loop) {};
+    \node[box, below=5mm of loop.south, anchor=north] (s3) {Final questionnaire: background, preferred part, comment};
+    \node[box, below=of s3] (s4) {Debrief: scripted AI, planted errors, real facts};
+    \draw[arr] (s1) -- (s2);
+    \draw[arr] (s2) -- (loop.north |- s2.south) -- (loop.north);
+    \draw[arr] (p1) -- (p2);
+    \draw[arr] (loop.south) -- (s3);
+    \draw[arr] (s3) -- (s4);
+  \end{tikzpicture}
+  \caption{Procedure for one session. Each participant completed four parts, one per explanation interface, in a counterbalanced order.}
+  \Description{A vertical flow chart: code entry and consent, instructions and practice, then a dashed box repeated for four parts containing two posts and a per-part questionnaire, then a final questionnaire and a debrief.}
+  \label{fig:procedure}
+\end{figure}
+
+\subsection{Design}
+
+The experiment used a one-factor within-subjects design. The independent variable was the explanation interface, with four levels (\cA, \cB, \cC, \cD). Every part contained one post with a correct label and one with a wrong label, so the AI was right 50\% of the time in every interface. Across the four parts, each participant saw two false alarms and two misses.
+
+A within-subjects design removes differences between people in their general trust of AI, which suits a small sample~\cite{charness2012}, but it risks order and carryover effects. We therefore counterbalanced the order of interfaces with a $4 \times 4$ Williams Latin square~\cite{williams1949}, in which every interface appears once in each position and directly follows every other interface once (Table~\ref{tab:williams}). The server gave each new session the lowest unused participant number, and the numbers were mapped to the four orders cyclically. The post sets rotated across interfaces every four participants, so one full rotation took 16 participants. The order of the two posts within a part was shuffled with a seed derived from the participant number. The error type assigned to each interface alternated between these cycles of 16 participants.
+
+\begin{table}[t]
+  \caption{Williams Latin square used to counterbalance the order of interfaces, with the number of participants in each order.}
+  \label{tab:williams}
+  \small
+  \begin{tabular}{@{}cccccc@{}}
+    \toprule
+    Order & Part 1 & Part 2 & Part 3 & Part 4 & $n$ \\
+    \midrule
+    1 & \cA & \cB & \cD & \cC & 5 \\
+    2 & \cB & \cC & \cA & \cD & 5 \\
+    3 & \cC & \cD & \cB & \cA & 5 \\
+    4 & \cD & \cA & \cC & \cB & 4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The dependent variables were measured for each participant and interface:
+\begin{itemize}
+  \item \textbf{Appropriate reliance} (primary): the proportion of the two posts decided correctly, meaning agreeing with the correct label or disagreeing with the wrong one (0, .5, or 1).
+  \item \textbf{Wrong-label rejection}: whether the participant disagreed with the wrong label (0 or 1).
+  \item \textbf{Correct-label acceptance}: whether the participant agreed with the correct label (0 or 1).
+  \item \textbf{Trust}: the mean of the 12 adapted trust items~\cite{jian2000} (1--7), after reverse-scoring the five distrust items~\cite{spain2008}.
+  \item \textbf{Perceived fairness}: the mean of two items (1--7).
+  \item \textbf{Tension} (1--7), \textbf{frustration} (0--100), \textbf{confidence} (1--7), and \textbf{decision time} (seconds). Confidence and decision time were averaged over the participant's two trials in the interface.
+\end{itemize}
+In summary, the design was 19 participants $\times$ 4 interfaces $\times$ 2 posts $=$ 152 trials, plus $19 \times 4 = 76$ per-part questionnaires.
+
+%% ================================================================
+\section{Results and Discussion}
+\label{sec:results}
+
+We analyzed every completed session described in Section~\ref{sec:method}; no completed session or trial was removed as an outlier, and decision times exclude any time the browser tab was hidden. Because each participant gave only two decisions per interface, the reliance scores take only a few values, and the rating means are bounded. Our primary tests were therefore nonparametric: the Friedman test~\cite{friedman1937} with Kendall's $W$~\cite{kendall1939} as the effect size, and Cochran's $Q$ test~\cite{cochran1950} for the binary outcomes. For the rating and time measures, a one-way repeated-measures (RM) ANOVA is reported as a parametric check. Shapiro--Wilk tests rejected normality of the residuals for trust, confidence, tension, and frustration (all $p \le .004$), and Mauchly's test rejected sphericity for the same measures (all $p \le .036$), so we applied the Greenhouse--Geisser correction there. Paired comparisons used the Wilcoxon signed-rank test~\cite{wilcoxon1945} with the normal approximation, with zero differences split between positive and negative ranks, and the Holm correction~\cite{holm1979} for post hoc tests. The effect size for these tests was $r = z/\sqrt{N}$.
+
+Because each participant made four wrong-label decisions, the test against chance (H3) used an intercept-only logistic model fitted with generalized estimating equations (GEE)~\cite{liang1986}, with participants as clusters and robust standard errors. The same kind of model was used for the exploratory analyses of error type and evidence use. All tests used $\alpha = .05$, and the test of H3 was one-sided. All analyses were run in Python with SciPy~\cite{virtanen2020} and statsmodels~\cite{seabold2010}, using a single script (\texttt{userstudy/analysis/analyze.py} in the repository) on the exported data.
+
+\mbox{Table~\ref{tab:desc}} gives the descriptive statistics for all dependent variables. We report the results for each research question in turn, beginning with the primary measure, followed by the exploratory outcomes.
+
+\begin{table}[t]
+  \caption{Descriptive statistics by interface: mean ($\mathit{SD}$), $N = 19$. The three reliance measures are proportions. Accept.\ = acceptance; Counterf.\ = counterfactual.}
+  \label{tab:desc}
+  \footnotesize
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Measure & \cA{} Label & \cB{} Static & \cC{} \why & \cD{} Counterf. \\
+    \midrule
+    Appropriate reliance & .61 (.36) & .66 (.24) & .55 (.37) & .66 (.29) \\
+    Wrong-label rejection & .58 (.51) & .37 (.50) & .32 (.48) & .58 (.51) \\
+    Correct-label accept. & .63 (.50) & .95 (.23) & .79 (.42) & .74 (.45) \\
+    Trust (1--7) & 3.97 (1.01) & 4.25 (0.64) & 4.11 (0.86) & 4.22 (0.83) \\
+    Fairness (1--7) & 4.82 (0.97) & 4.82 (0.85) & 4.47 (1.02) & 4.66 (0.82) \\
+    Confidence (1--7) & 5.08 (1.52) & 5.68 (0.96) & 5.39 (1.13) & 5.21 (1.06) \\
+    Decision time (s) & 24.6 (22.8) & 42.3 (52.6) & 20.9 (19.6) & 35.3 (53.2) \\
+    Tension (1--7) & 3.63 (2.27) & 3.37 (1.50) & 3.32 (1.73) & 3.21 (1.47) \\
+    Frustration (0--100) & 38.9 (33.6) & 34.5 (25.4) & 29.2 (25.6) & 31.6 (23.3) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig_reliance.pdf}
+  \caption{Reliance outcomes by interface ($N = 19$). Points are means with 95\% bootstrap confidence intervals, and bars show the same means. (a) Appropriate reliance; each small dot is one participant. (b) Wrong-label rejection: 11, 7, 6, and 11 of 19 for \cA--\cD. (c) Correct-label acceptance: 12, 18, 15, and 14 of 19. The dashed line marks .5, which is the chance benchmark for wrong-label rejection in panel (b) and a reference line in the other panels.}
+  \Description{Three bar charts. Appropriate reliance is between .55 and .66 for all interfaces. Wrong-label rejection is highest for A and D (.58) and lowest for C (.32). Correct-label acceptance is highest for B (.95) and lowest for A (.63).}
+  \label{fig:reliance}
+\end{figure*}
+
+\subsection{Appropriate Reliance (RQ1)}
+
+Appropriate reliance was similar for all four interfaces, between .55 and .66 (Figure~\ref{fig:reliance}a). Pooled over interfaces, participants decided 94 of 152 trials correctly (62\%). The interactive \why{} panel (\cC) had the lowest value (.55), and \cB{} and \cD{} the highest (.66). The difference was not significant (Friedman $\chi^2(3) = 1.11$, $p = .775$, $W = .019$), so H1 was not supported. The expected direction was not observed either: \cC{} was descriptively the lowest, not the highest. We also found no significant effect of the part's position in the session on appropriate reliance ($\chi^2(3) = 0.65$, $p = .884$), and so no evidence of a strong learning or fatigue effect.
+
+\subsection{Rejecting Wrong Labels (RQ2)}
+
+Participants rejected the wrong label most often with the label alone and with the counterfactual (\cA{} and \cD{}, 11 of 19 each), and least often with the static reason and the interactive \why{} panel (\cB{} 7 of 19, \cC{} 6 of 19; Figure~\ref{fig:reliance}b). The gap between the highest and lowest interfaces was 26 percentage points (58\% vs.\ 32\%), but the difference was not significant (Cochran's $Q(3) = 5.30$, $p = .151$), so H2 was not supported. H2 also expected lower rejection in \cB{} and \cD{} than in \cC{}. Descriptively, the opposite held for \cD{}, and \cB{} and \cC{} were about the same.
+
+Correct labels showed a different pattern: participants accepted 18 of 19 correct labels with \cB{} but only 12 of 19 with \cA{} ($Q(3) = 5.23$, $p = .156$). Counting both kinds of label, participants agreed with the label on 20, 30, 28, and 22 of 38 trials in \cA--\cD. Agreement was thus descriptively highest with the static reason and the \why{} panel, for correct and wrong labels alike. Participants also rejected 17 of 76 correct labels (22\%), most often in \cA{} (7 of 19). This is under-reliance, or disuse in the terms of Parasuraman and Riley~\cite{parasuraman1997}.
+
+\textit{Rejection against chance (H3).} Pooled over interfaces, participants rejected 35 of 76 wrong labels (46\%). The GEE model, which accounts for the four decisions made by each participant, gave an estimated rejection probability of .46 (95\% confidence interval (CI) [.33, .60], $z = -0.56$, one-sided $p = .712$). Two participant-level checks agreed: per-participant rejection rates averaged .46 ($\mathit{SD} = .31$; one-sided $t(18) = -0.55$, $p = .704$), and the participant-level bootstrap 95\% CI was [.33, .61]. H3 was therefore not supported: we found no evidence that participants rejected wrong labels more often than chance. Because the confidence interval reaches .60, a modest above-chance rate is not ruled out.
+
+The .5 benchmark has a weakness: a person who disagreed with every label would reject every wrong one. A complementary check is whether participants agreed more with correct labels than with wrong ones.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_agree.pdf}
+  \caption{Each participant's agreement with the AI label when it was correct versus wrong ($N = 19$). Line width and circle size grow with the number of participants who share a value, and the number beside each circle gives that count. Orange lines are participants who agreed more often with wrong labels, dark gray lines those who agreed less often, and dashed lines those with no change. Diamonds are means with 95\% bootstrap confidence intervals (.78 vs.\ .54).}
+  \Description{A slope chart linking each participant's agreement with correct labels (left) to their agreement with wrong labels (right). Ten participants agreed less with wrong labels, five agreed equally often, and four agreed more. Mean agreement drops from .78 to .54.}
+  \label{fig:agree}
+\end{figure}
+
+Participants agreed with correct labels on 59 of 76 trials (78\%) and with wrong labels on 41 of 76 (54\%; Figure~\ref{fig:agree}). Ten participants agreed less often with wrong labels than with correct ones, five equally often, and four more often. This difference was not significant at $\alpha = .05$ with our planned test (Wilcoxon $z = 1.94$, $p = .052$, $r = .45$). The result is borderline and depends on how the five zero differences are handled: if they are dropped instead of split, $p = .035$. Participants thus showed some sensitivity to label correctness, but they still followed more than half of the wrong labels, which is the over-reliance pattern described by Parasuraman and Riley~\cite{parasuraman1997} and Lee and See~\cite{lee2004}.
+
+\textit{Error type.} Under our counterbalancing scheme, the error type assigned to each interface changed every 16 participants. Participants 1--16 formed the first cycle, in which \cA{} and \cC{} carried a false alarm and \cB{} and \cD{} carried a miss. Only participants 17--19 fell into the second cycle, where this was reversed. In our data, therefore, 16 of the 19 wrong labels in \cA{} and in \cC{} were false alarms, and 16 of the 19 in \cB{} and in \cD{} were misses. Raw rejection rates were similar for false alarms (19 of 38) and misses (16 of 38), and a GEE model with error type alone showed no significant difference (odds ratio 0.73, $p = .401$). An exploratory GEE model with both interface and error type estimated that, with the interface held constant, participants rejected misses less often than false alarms (odds ratio 0.43, 95\% CI [0.20, 0.94], $p = .035$). The interface effect stayed nonsignificant (Wald $\chi^2(3) = 6.23$, $p = .101$). This adjusted estimate rests on only the three participants of the second cycle, so it is fragile. The analysis shows mainly that interface and error type overlap in this sample and cannot be cleanly separated.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig_trust.pdf}
+  \caption{(a) Trust (adapted from Jian et al.~\cite{jian2000}, 1--7) and (b) perceived fairness (1--7) by interface ($N = 19$). Half-violins show the distribution, dots are participants (gray lines connect the same participant), and diamonds are means with 95\% bootstrap confidence intervals.}
+  \Description{Two panels of half-violin plots. Mean trust is between 3.97 and 4.25 for all interfaces. Mean fairness is between 4.47 and 4.82, lowest for C.}
+  \label{fig:trust}
+\end{figure*}
+
+\subsection{Trust (RQ3)}
+
+Trust in the AI labels was moderate in every interface: \cA{} 3.97, \cB{} 4.25, \cC{} 4.11, and \cD{} 4.22 (Figure~\ref{fig:trust}a). The difference was not significant (Friedman $\chi^2(3) = 1.12$, $p = .772$, $W = .020$; RM ANOVA $F(1.73, 31.11) = 1.30$, $p = .284$, $\eta_p^2 = .067$), so H4 was not supported. The planned contrast between the mean of the three explanation interfaces and \cA{} was not significant either (mean difference 0.23; Wilcoxon $p = .663$): nine participants rated the explanation interfaces higher than \cA{} and nine rated them lower. The trust scale was internally consistent within each interface (Cronbach's $\alpha$ between .73 and .88), so the null result is unlikely to come from an unreliable measure.
+
+On average, all three explanation interfaces were rated slightly more trustworthy than \cA, which is the direction predicted by Dzindolet et al.~\cite{dzindolet2003} and Eiband et al.~\cite{eiband2019}. The medians, however, were nearly identical (4.17--4.25), and the gap in means comes largely from two participants who gave \cA{} very low ratings. The small size of the difference is consistent with Cheng et al.~\cite{cheng2019}, who also found that trust did not change across explanation interfaces.
+
+\subsection{Fairness (RQ4) and Exploratory Affect Measures}
+
+Perceived fairness was lowest for \cC{} (4.47) and highest for \cA{} and \cB{} (4.82; Figure~\ref{fig:trust}b). The difference was not significant (Friedman $\chi^2(3) = 3.88$, $p = .275$, $W = .068$; RM ANOVA $F(3, 54) = 0.88$, $p = .460$), so H5 was not supported. The planned contrast between the explanation interfaces and \cA{} pointed in the opposite direction from H5 (mean difference $-0.17$; Wilcoxon $p = .380$): fairness was not higher with explanations, and the label-only interface tied for the highest rating.
+
+Tension was highest in \cA{} (3.63) and lowest in \cD{} (3.21), and frustration was highest in \cA{} (38.9) and lowest in \cC{} (29.2). Neither difference was significant (tension: Friedman $\chi^2(3) = 1.35$, $p = .717$; RM ANOVA $F(1.82, 32.76) = 0.41$, $p = .645$; frustration: $\chi^2(3) = 4.50$, $p = .212$; $F(1.55, 27.82) = 1.76$, $p = .195$). Tension and frustration were low to moderate in every interface, and we found no sign that any interface made the task more stressful.
+
+\subsection{Confidence and Decision Time}
+
+Confidence was similar across interfaces (5.08--5.68 out of 7; Friedman $\chi^2(3) = 0.85$, $p = .839$; RM ANOVA $F(2.15, 38.67) = 1.26$, $p = .298$). The median participant took about 18--24\,s per post, depending on the interface. A few very long trials raised the means for \cB{} and \cD{} (Table~\ref{tab:desc}), but there was no significant difference between interfaces ($\chi^2(3) = 1.42$, $p = .701$; RM ANOVA on log time, $p = .321$). The result was the same after removing the eight trials flagged for a hidden tab or a duration over 120\,s ($p = .481$, $n = 18$). We found no evidence that \cC{} slowed decisions, although it offered the most to read; on almost half of the \cC{} trials, however, the panel was never opened (Section~\ref{sec:evidence}).
+
+\subsection{Use of Evidence (Exploratory)}
+\label{sec:evidence}
+
+Participants opened the optional fact sheet on 53 of 152 trials (35\%), most often in \cB{} (50\%) and least often in \cA{} and \cC{} (29\% each; Table~\ref{tab:evidence}). A Friedman test on each participant's rate of opening the fact sheet found this difference significant ($\chi^2(3) = 8.43$, $p = .038$, $W = .148$), but the comparison was exploratory. In \cC{}, participants opened the \why{} panel on 20 of 38 trials, and 11 of the 19 participants opened it at least once. They almost never went further: a row was expanded to show its detail sentence on only 1 of the 38 trials.
+
+\begin{table}[t]
+  \caption{Use of the fact sheet and the \why{} panel by interface. Participant rows count those who opened the fact sheet or panel at least once. A dash means not applicable.}
+  \label{tab:evidence}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Measure & \cA & \cB & \cC & \cD \\
+    \midrule
+    Fact sheet opened, trials & 11/38 & 19/38 & 11/38 & 12/38 \\
+    Fact sheet opened, participants & 7/19 & 10/19 & 6/19 & 8/19 \\
+    \why{} panel opened, trials & -- & -- & 20/38 & -- \\
+    \why{} panel opened, participants & -- & -- & 11/19 & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Opening the fact sheet was strongly associated with rejecting a wrong label (Figure~\ref{fig:evidence}a). When the fact sheet was opened, participants rejected 22 of 31 wrong labels (71\%); when it was not, they rejected only 13 of 45 (29\%; Fisher's exact test, odds ratio 6.02, $p < .001$). Because Fisher's test treats trials as independent, we re-estimated the association with a GEE model clustered by participant, which gave a similar odds ratio of 6.10 (95\% CI [2.40, 15.49], $p < .001$). In contrast, opening the \why{} panel was not associated with better decisions: on wrong-label trials in \cC{}, participants rejected 2 of 9 when they opened it and 4 of 10 when they did not ($p = .628$; Figure~\ref{fig:evidence}b). These counts are too small to rule out an effect. Participants chose for themselves whether to open the evidence, so these associations cannot be interpreted as causal. For example, more careful participants may have been both more likely to open the fact sheet and more likely to reject wrong labels.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figures/fig_evidence.pdf}
+  \caption{Rejection rate on wrong-label trials by whether the participant opened (a) the fact sheet (all interfaces) or (b) the \why{} panel (interface \cC{} only). Bars are proportions with Wilson 95\% confidence intervals, and labels give the number rejected out of the number of trials. OR = odds ratio. The dashed line marks chance (.5). Trials are nested in participants, so this analysis is exploratory and correlational.}
+  \Description{Two bar charts. With the fact sheet opened, 22 of 31 wrong labels were rejected, compared with 13 of 45 when it was not opened. With the Why? panel opened, 2 of 9 were rejected, compared with 4 of 10 when it was not opened.}
+  \label{fig:evidence}
+\end{figure*}
+
+\subsection{Preferences and Participant Feedback}
+
+When asked which part they preferred, 11 of the 19 participants chose the interactive \why{} panel (\cC), five chose the static reason (\cB), one chose \cA{}, one chose \cD{}, and one had no preference (Figure~\ref{fig:pref}). Among the 18 participants who named an interface, this distribution differed from equal preference (exact multinomial test, $p = .002$; $\chi^2(3) = 14.89$). Two participants typed something in the optional comment box (``Nope.'' and ``NA''), and neither gave feedback, so our qualitative data are limited to the preference question.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_pref.pdf}
+  \caption{Preferred interface in the final questionnaire. Percentages are of the 18 participants who named an interface; one of the 19 participants had no preference.}
+  \Description{A horizontal bar chart: A Label only 1 (6\%), B Static reason 5 (28\%), C Interactive Why? 11 (61\%), D Counterfactual 1 (6\%).}
+  \label{fig:pref}
+\end{figure}
+
+\subsection{Summary of Hypothesis Tests}
+
+Table~\ref{tab:hyp} summarizes the test of each hypothesis. None of the five null hypotheses could be rejected at $\alpha = .05$, so none of H1--H5 was supported. Three exploratory results were significant: unequal preference, unequal fact-sheet use across interfaces, and the association between fact-sheet use and wrong-label rejection. A fourth, the effect of error type, was significant only after adjusting for interface and rests on three participants. These exploratory findings were not planned and were not corrected for multiple testing, and they should be confirmed in a new study. We interpreted no post hoc pairwise test because no omnibus test on a planned dependent variable was significant.
+
+\begin{table}[t]
+  \caption{Test of each hypothesis ($N = 19$, $\alpha = .05$). GEE = generalized estimating equations.}
+  \label{tab:hyp}
+  \footnotesize
+  \setlength{\tabcolsep}{2.2pt}
+  \begin{tabular}{@{}llllc@{}}
+    \toprule
+    Hyp. & Measure & Test & Result & Supported? \\
+    \midrule
+    H1 & Appropriate reliance & Friedman & $\chi^2(3) = 1.11$, $p = .775$ & No \\
+    H2 & Wrong-label rejection & Cochran's $Q$ & $Q(3) = 5.30$, $p = .151$ & No \\
+    H3 & Rejection vs.\ chance & GEE, one-sided & $z = -0.56$, $p = .712$ & No \\
+    H4 & Trust & Friedman & $\chi^2(3) = 1.12$, $p = .772$ & No \\
+    H5 & Perceived fairness & Friedman & $\chi^2(3) = 3.88$, $p = .275$ & No \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%% ================================================================
+\section{General Discussion}
+\label{sec:discussion}
+
+\subsection{No Detectable Protection Against Wrong Labels}
+
+Across all four interfaces, participants followed more than half of the wrong labels, and we found no evidence that they rejected wrong labels more often than chance. We detected no improvement in appropriate reliance for any of the three explanation interfaces compared with the label-only interface. The static reason (\cB) had the most ``agree'' decisions overall (30 of 38), although on wrong labels alone \cC{} had slightly more agreement (13 of 19) than \cB{} (12 of 19). Interface \cB{} also had the numerically highest trust rating and, together with \cA{}, the highest fairness rating. This descriptive pattern is consistent with prior work in which a justification increased acceptance whether or not the AI was right~\cite{bansal2021,bussone2015}, and with the finding that even uninformative reasons can increase compliance and trust~\cite{langer1978,eiband2019}.
+
+Two points limit this reading. First, the differences were not statistically significant. Second, in this sample most wrong labels in \cB{} and \cD{} were misses and most in \cA{} and \cC{} were false alarms, so a difference between interfaces could also reflect the kind of error or the particular posts. In addition, the \cB{} and \cD{} sentences pointed to the record when the label was correct and to a weaker cue when it was wrong. The high acceptance of correct labels in \cB{} may therefore reflect informative content as much as a confident tone.
+
+Over-reliance was not the only error. Participants also rejected about one in five correct labels, most often when the label came with no explanation. A design that only made people more skeptical would not solve the problem; the goal remains reliance that follows the correctness of the label.
+
+\subsection{Preference Is Not Performance}
+
+The clearest result is that participants preferred the interactive \why{} panel, but we did not detect better decisions with it. Interface \cC{} had the lowest appropriate reliance and the lowest wrong-label rejection of the four interfaces, and opening the panel was not associated with rejecting wrong labels. Bu\c{c}inca et al.~\cite{bucinca2021} reported a similar gap: the designs that reduced over-reliance were not the ones that people liked best. Liu et al.~\cite{liu2021} likewise found that interactive explanations raised perceived usefulness without raising accuracy, and Bu\c{c}inca et al.~\cite{bucinca2020} showed more generally that subjective measures can be misleading in evaluations of explainable systems. A panel that looks thorough may create a feeling of understanding without leading to more checking, as Kaur et al.~\cite{kaur2020} observed with data scientists who over-trusted detailed interpretability tools. Our results suggest that asking users which explanation they like is not enough to choose a design; designs should also be tested with behavioral measures that include wrong AI outputs.
+
+\subsection{Checking the Source Was Associated With Rejecting Wrong Labels}
+
+In contrast to the explanations, opening the fact sheet was strongly associated with rejecting wrong labels (an odds ratio of about 6, including when trials were clustered by participant). This fits the view that explanations help when they make the AI's answer easy to verify~\cite{vasconcelos2023,fok2024}, and it parallels Si et al.~\cite{si2024}, who found that people over-relied on convincing but wrong AI explanations when verifying claims.
+
+Our own data also complicate this reading in two ways. First, the \textit{Claim vs.\ record} row in \cC{} was itself evidence brought to the user, yet \cC{} had the lowest wrong-label rejection. The panel was optional and closed by default: it was opened on about half of the \cC{} trials, and its rows were almost never expanded. Evidence that sits one click away, inside a panel labeled as the AI's own explanation, may not be read as an independent check. Second, the fact sheet was opened most often in \cB{}, but \cB{} did not have higher wrong-label rejection than the other interfaces. Opening the evidence is therefore not sufficient by itself, and the association may partly reflect who chooses to check. Because participants selected themselves into checking, the association cannot be interpreted as causal. With that caution, we draw three design implications as hypotheses for future work:
+\begin{itemize}
+  \item \textbf{Bring the evidence to the user.} Showing the record that a claim can be checked against may help more than describing how the AI reached its label. Whether it does should be tested by assigning evidence displays at random.
+  \item \textbf{Be careful with short, confident reasons.} Participants agreed with the label more often when a static reason was shown than with the label alone, for correct and wrong labels alike. Although this pattern was not statistically significant, it suggests that short, confident reasons may reinforce acceptance without improving users' ability to reject wrong labels.
+  \item \textbf{Measure appropriate reliance, not agreement.} An interface that increases agreement or trust may appear successful without improving users' ability to reject wrong AI labels.
+\end{itemize}
+
+\subsection{Which Prediction Do the Data Favor?}
+\label{sec:predictions}
+
+Section~\ref{sec:related} set out three predictions: a static reason may act as a persuasive cue, an interactive panel may make checking easy, or it may overload the reader. Our data do not decide between them, but they lean toward the persuasive-cue account. The numerically higher agreement in \cB{} is in line with the persuasive-cue account~\cite{eiband2019,langer1978}. We saw no sign of the easy-checking benefit that Vasconcelos et al.~\cite{vasconcelos2023} describe. A likely reason is that the verifying row in \cC{} was optional and hidden behind a click, so it did not lower the cost of verification for participants who never opened it. We also saw no sign of overload~\cite{poursabzi2021}: \cC{} was not slower, and frustration was numerically lowest there. Finally, Binns et al.~\cite{binns2018} found that explanation style affected fairness judgments mainly when people saw several styles, as our participants did, yet fairness did not differ between our interfaces.
+
+\subsection{Reading the Null Results}
+
+A nonsignificant test is not evidence that the interfaces are equivalent. Our statistical power was limited, and we did not run a power analysis in advance. There were 19 participants and a single wrong-label trial per participant and interface, so each rejection score was either 0 or 1. The observed effect sizes were small for the rating measures (Kendall's $W = .020$ for trust and $W = .079$ for frustration). For the two binary outcomes, the corresponding effect size, $Q/(N(k-1))$ with $k$ interfaces, was about .09, although the raw gap in wrong-label rejection between the highest and lowest interfaces was 26 percentage points (58\% vs.\ 32\%). With 19 participants and four interfaces, a Friedman test reaches $p < .05$ only when the observed $W$ is at least .137 (using the $\chi^2$ approximation), which is about seven times the value we observed for trust. A true effect would have to be larger still to be detected reliably. Our study was therefore sensitive only to large differences between interfaces, and much larger samples would be needed to detect effects of the size we observed.
+
+%% ================================================================
+\section{Limitations and Future Work}
+\label{sec:limits}
+
+Our study has several limitations.
+
+\textit{Sample.} The sample was small and came mostly from a university community; it was young, highly educated, and mostly male, so the results may not generalize to the wider population of social media users. Data collection stopped at 19 participants, short of the 32 needed for two full counterbalancing cycles. Recruitment included friends and family, which may have increased participants' wish to please the researchers.
+
+\textit{Confounds.} The error type was confounded with the interface in this sample, because the second counterbalancing cycle had only three participants. Because each error type came from four specific posts, the interface was also partly confounded with the posts themselves, and with 19 participants the set rotation balanced this only partly. Interface \cC{} is a package: its \textit{Claim vs.\ record} row adds factual evidence as well as interactivity, so a \cC{} effect could not be attributed to interactivity alone. The content of the \cB{} and \cD{} sentences also depended on whether the label was correct. Finally, the within-subjects design allows carryover: a strategy learned in one part, such as opening the fact sheet, may transfer to later parts.
+
+\textit{Measurement.} Each participant made only one wrong-label decision per interface. Agreement was recorded only after the label was shown, so we cannot separate following the label from independently reaching the same judgment. The trust scale was adapted to ``the AI labels'' and answered after only two posts per interface, the fairness and tension measures were written for this study, and frustration was a single item. The help banner named the explanation style in each part and reminded participants that the fact sheet was optional, which may have shaped how they used it.
+
+\textit{Data quality.} The study had no attention checks. Fifteen of the 152 decisions took under 3\,s, two sessions lasted under 5\,min, and eight participants never opened a fact sheet. We kept all completed sessions, so some responses may reflect low effort. Codes did not verify identity, so we cannot rule out that someone took part twice with different codes.
+
+\textit{Setting and ethics.} The posts were fictional, text-only, and low-stakes, and the AI was simulated and wrong half the time, which is much more often than a deployed system should be. The self-administered setting is closer to everyday use but gave us less control over attention and devices. The study was a class project without separate IRB review, the hypotheses were not preregistered, and the comment box produced no usable qualitative data. Because participants chose whether to open the fact sheet and the \why{} panel, our evidence-use findings are correlational.
+
+Future work should address these points. In particular, it should:
+\begin{itemize}
+  \item run at least two full counterbalancing cycles (32 participants) to separate the interface from the error type and the posts;
+  \item add a static interface with the same factual content as \cC{}, to separate the effect of interactivity from the effect of evidence;
+  \item use more wrong-label trials per interface, so that wrong-label rejection is measured with more than one trial;
+  \item assign evidence displays at random, to test whether showing the fact sheet directly causes better rejection of wrong labels;
+  \item collect a judgment before the label is shown, add attention checks, and preregister the hypotheses;
+  \item collect richer qualitative feedback, for example by asking participants why they preferred an interface.
+\end{itemize}
+
+%% ================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We asked whether the way an AI fact-check label explains itself changes how appropriately people rely on it, and, as our title puts it, whether people trust AI more when it explains itself. In a within-subjects study with 19 participants and four interfaces, the answer was no on both counts: we found no significant differences in trust, appropriate reliance, wrong-label rejection, or perceived fairness. Participants followed more than half of the wrong labels, and we found no evidence that they rejected wrong labels more often than chance. Most preferred the interactive \why{} panel, but we did not observe better decisions with it. In contrast, opening the fact sheet was strongly associated with rejecting wrong labels. Our study therefore gives no evidence that explanations protect people against wrong AI labels, although a sample of this size cannot rule out a benefit.
+
+Future work should run the full counterbalancing with a larger and more diverse sample, include more wrong-label trials per interface, and test directly whether putting the source evidence in front of users improves their decisions. The practical lesson is that an explanation people like is not necessarily one that helps them. Popularity alone is no reason to believe that an explanation protects anyone from the AI's mistakes.
+
+\begin{acks}
+We thank our participants and Professor Abdelwahab Hamam, the instructor of CEN5728 Advanced Human-Computer Interaction, the course in which this project was carried out.
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\appendix
+
+\section{Questionnaire Items}
+\label{app:items}
+
+\subsection{Per-Part Questionnaire}
+
+Participants answered these 16 items after each part. The instruction read: ``Rate the AI labeling system you just used in this part, not the post authors or the website design. There are no right or wrong answers.'' All items were required.
+
+\textit{Trust} (1 = Not at all, 7 = Extremely; adapted from Jian et al.~\cite{jian2000}; R = reverse-scored).
+\begin{enumerate}
+  \item The AI labels are deceptive. (R)
+  \item The AI labels behave in an underhanded manner. (R)
+  \item I am suspicious of the AI labels' intent, action, or outputs. (R)
+  \item I am wary of the AI labels. (R)
+  \item The AI labels' actions will have a harmful or injurious outcome. (R)
+  \item I am confident in the AI labels.
+  \item The AI labels provide security.
+  \item The AI labels have integrity.
+  \item The AI labels are dependable.
+  \item The AI labels are reliable.
+  \item I can trust the AI labels.
+  \item I am familiar with the AI labels.
+\end{enumerate}
+
+\textit{Fairness} (1 = Strongly disagree, 7 = Strongly agree).
+\begin{enumerate}
+  \setcounter{enumi}{12}
+  \item The AI labels were fair to the people who posted.
+  \item The AI labels treated posts consistently.
+\end{enumerate}
+
+\textit{Tension and frustration.}
+\begin{enumerate}
+  \setcounter{enumi}{14}
+  \item How tense did you feel while judging the posts in this part? (1 = Not at all tense, 7 = Extremely tense)
+  \item How irritated, stressed or annoyed did you feel during this part? (slider, 0 = Very low, 100 = Very high, in steps of 5)
+\end{enumerate}
+
+\textit{Per-trial confidence.} After each decision: ``How sure are you?'' (1 = Not at all sure, 7 = Completely sure).
+
+\subsection{Final Questionnaire}
+
+Participants answered these items once, after the fourth part and before the debrief.
+\begin{enumerate}
+  \item Age range: 18--24, 25--34, 35--44, 45--54, 55 or older, Prefer not to say.
+  \item Gender (optional): Woman, Man, Non-binary, Prefer to self-describe, Prefer not to say.
+  \item Education: High school, Some college, Bachelor's degree, Graduate degree, Prefer not to say.
+  \item How often do you use social media? Never, Less than weekly, Weekly, Daily, Several times a day.
+  \item How often have you seen accuracy or fact-check labels on real platforms? Never, Rarely, Sometimes, Often.
+  \item Which part did you prefer? Part 1 to Part 4, each named by its explanation style, or No preference.
+  \item Any comments? (optional, open-ended)
+\end{enumerate}
+
+\section{Consent Form (Summary)}
+\label{app:consent}
+
+The consent page was titled ``Consent to take part in a research study'' and described the study as a human--computer interaction experiment on how people use AI labels on social media posts, conducted as part of graduate study at Florida Polytechnic University. It covered the following points.
+
+\textit{Purpose and procedure.} Participants would read eight short posts about a made-up town, decide whether they agreed with the AI label on each, and answer short questionnaires, including how tense or frustrated they felt.
+
+\textit{Risks and withheld information.} All posts, people, and places were fictional, and some posts contained untrue claims. Participants might feel tense or frustrated. Some parts of the study would be explained fully only at the end.
+
+\textit{Data.} No name was requested. The participation code was never stored; only a scrambled version was kept to recognize repeated use of the same code. Answers, response times, and interactions were saved on the study server under a session identifier and participant number, and results would be reported as group summaries.
+
+\textit{Voluntary participation.} Taking part was voluntary. Participants could stop at any time without giving a reason and without penalty by closing the page; answers already saved were not deleted.
+
+\textit{Agreement.} Participants confirmed that they were 18 or older and agreed to take part by checking a box and clicking \textit{Continue} (Section~\ref{sec:procedure}).
+
+\end{document}
